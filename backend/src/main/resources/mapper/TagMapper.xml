@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.hrbeu.redresources.mapper.TagMapper">
+
+    <select id="selectTagsWithCount" resultType="java.util.LinkedHashMap">
+        SELECT
+            t.id AS "id",
+            t.name AS "name",
+            t.description AS "description",
+            t.create_time AS "createTime",
+            COUNT(r.id) AS "resourceCount"
+        FROM tag t
+        LEFT JOIN resource_tag rt ON rt.tag_id = t.id
+        LEFT JOIN resource r ON r.id = rt.resource_id
+            AND r.is_deleted = 0
+            <if test="publishedOnly">
+                AND r.status = 1
+            </if>
+        <where>
+            <if test="keyword != null and keyword != ''">
+                t.name ILIKE CONCAT('%', #{keyword}, '%')
+            </if>
+        </where>
+        GROUP BY t.id, t.name, t.description, t.create_time
+        ORDER BY COUNT(r.id) DESC, t.create_time DESC
+        <if test="limit != null and limit > 0">
+            LIMIT #{limit}
+        </if>
+    </select>
+
+    <select id="selectTagsByResourceIds" resultType="java.util.LinkedHashMap">
+        SELECT
+            rt.resource_id AS "resourceId",
+            t.id AS "tagId",
+            t.name AS "tagName"
+        FROM resource_tag rt
+        JOIN tag t ON t.id = rt.tag_id
+        WHERE rt.resource_id IN
+        <foreach collection="resourceIds" item="rid" open="(" separator="," close=")">
+            #{rid}
+        </foreach>
+        ORDER BY rt.id ASC
+    </select>
+
+</mapper>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="vbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2c1615" />
+      <stop offset="52%" stop-color="#45201c" />
+      <stop offset="100%" stop-color="#1c1110" />
+    </linearGradient>
+    <linearGradient id="goldLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c58a1c" stop-opacity="0.15" />
+      <stop offset="50%" stop-color="#e5c47f" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#c58a1c" stop-opacity="0.15" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#b87638" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#1c1110" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#vbg)" />
+  <rect width="640" height="360" fill="url(#glow)" />
+
+  <!-- 35mm 历史胶片齿孔装饰 -->
+  <g fill="#120a09" stroke="rgba(229,196,127,0.18)" stroke-width="1">
+    <rect x="0" y="0" width="640" height="32" fill="#160c0b" stroke="none" />
+    <rect x="0" y="328" width="640" height="32" fill="#160c0b" stroke="none" />
+    <!-- 顶部齿孔 -->
+    <rect x="24" y="9" width="22" height="14" rx="2" /><rect x="74" y="9" width="22" height="14" rx="2" />
+    <rect x="124" y="9" width="22" height="14" rx="2" /><rect x="174" y="9" width="22" height="14" rx="2" />
+    <rect x="224" y="9" width="22" height="14" rx="2" /><rect x="274" y="9" width="22" height="14" rx="2" />
+    <rect x="324" y="9" width="22" height="14" rx="2" /><rect x="374" y="9" width="22" height="14" rx="2" />
+    <rect x="424" y="9" width="22" height="14" rx="2" /><rect x="474" y="9" width="22" height="14" rx="2" />
+    <rect x="524" y="9" width="22" height="14" rx="2" /><rect x="574" y="9" width="22" height="14" rx="2" />
+    <!-- 底部齿孔 -->
+    <rect x="24" y="337" width="22" height="14" rx="2" /><rect x="74" y="337" width="22" height="14" rx="2" />
+    <rect x="124" y="337" width="22" height="14" rx="2" /><rect x="174" y="337" width="22" height="14" rx="2" />
+    <rect x="224" y="337" width="22" height="14" rx="2" /><rect x="274" y="337" width="22" height="14" rx="2" />
+    <rect x="324" y="337" width="22" height="14" rx="2" /><rect x="374" y="337" width="22" height="14" rx="2" />
+    <rect x="424" y="337" width="22" height="14" rx="2" /><rect x="474" y="337" width="22" height="14" rx="2" />
+    <rect x="524" y="337" width="22" height="14" rx="2" /><rect x="574" y="337" width="22" height="14" rx="2" />
+  </g>
+
+  <!-- 建筑大屋顶剪影（呼应哈军工红瓦黄墙历史建筑群） -->
+  <g transform="translate(0, 12)">
+    <path d="M105 268 L105 182 L535 182 L535 268 Z" fill="#211211" stroke="rgba(229,196,127,0.28)" stroke-width="1" />
+    <!-- 中式歇山顶轮廓 -->
+    <path d="M78 184 Q120 174 152 146 L230 146 L252 114 L388 114 L410 146 L488 146 Q520 174 562 184 Z"
+          fill="#631011" stroke="#d8b26a" stroke-width="1.3" />
+    <path d="M236 114 L320 88 L404 114 Z" fill="#7f0100" stroke="#e5c47f" stroke-width="1.3" />
+    <!-- 立面柱廊与拱窗 -->
+    <g fill="rgba(235,204,142,0.16)" stroke="rgba(229,196,127,0.34)" stroke-width="1">
+      <rect x="136" y="202" width="26" height="44" rx="13" />
+      <rect x="184" y="202" width="26" height="44" rx="13" />
+      <rect x="232" y="202" width="26" height="44" rx="13" />
+      <rect x="294" y="196" width="52" height="72" rx="26" fill="rgba(229,196,127,0.2)" />
+      <rect x="382" y="202" width="26" height="44" rx="13" />
+      <rect x="430" y="202" width="26" height="44" rx="13" />
+      <rect x="478" y="202" width="26" height="44" rx="13" />
+    </g>
+    <line x1="72" y1="268" x2="568" y2="268" stroke="url(#goldLine)" stroke-width="1.5" />
+  </g>
+
+  <!-- 电影胶片取景框四角标记 -->
+  <g stroke="#e5c47f" stroke-width="1.5" stroke-opacity="0.65" fill="none">
+    <path d="M44 62 L44 48 L58 48" />
+    <path d="M596 62 L596 48 L582 48" />
+    <path d="M44 298 L44 312 L58 312" />
+    <path d="M596 298 L596 312 L582 312" />
+  </g>
+
+  <!-- 居中克制播放徽章 -->
+  <circle cx="320" cy="180" r="34" fill="rgba(127,1,0,0.78)" stroke="#ebd198" stroke-width="1.6" />
+  <polygon points="311,166 336,180 311,194" fill="#f9eed6" />
+
+  <text x="64" y="76" fill="#e5c47f" fill-opacity="0.82" font-family="Consolas, monospace" font-size="11" letter-spacing="2">ARCHIVAL FILM · 1953–2026</text>
+</svg>

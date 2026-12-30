@@ -1,0 +1,74 @@
+# ====================
+# Java / Maven (backend)
+# ====================
+target/
+*.class
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+hs_err_pid*
+replay_pid*
+.flattened-pom.xml
+!**/.mvn/wrapper/maven-wrapper.jar
+
+# ====================
+# Node / Vue (front)
+# ====================
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+.cache/
+.eslintcache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ====================
+# IDE / 编辑器
+# ====================
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# ====================
+# 日志与临时文件
+# ====================
+*.log
+logs/
+tmp/
+temp/
+
+# ====================
+# 本地环境与敏感配置
+# ====================
+.env
+.env.local
+.env.*.local
+application-local.yml
+application-local.yaml
+application-local.properties
+
+# ====================
+# 操作系统生成文件
+# ====================
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini

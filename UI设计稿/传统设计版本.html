@@ -1,0 +1,2971 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>传统设计版本 · 哈军工红色基因库（哈尔滨工程大学党委宣传部）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <style>
+    /* ========================================================================
+       传统政务与高校门户协和版（宣纸米金底 · 红瓦黄墙配色 · 经典三栏工作台）
+       ======================================================================== */
+    body {
+      --paper-bg: #faf7f1;
+      --surface-1: #f4efe6;
+      --surface-2: #ebe3d5;
+      --border-subtle: #e7ded0;
+      --border-strong: #d5c8b4;
+      --shadow-sm: 0 2px 10px rgba(62, 34, 20, 0.06);
+      background-color: var(--paper-bg);
+      background-image:
+        linear-gradient(90deg, rgba(186, 132, 48, 0.09) 0%, rgba(127, 1, 0, 0.02) 8%, rgba(250, 247, 241, 0) 18%, rgba(250, 247, 241, 0) 82%, rgba(127, 1, 0, 0.02) 92%, rgba(186, 132, 48, 0.09) 100%);
+      background-attachment: fixed;
+    }
+
+    .container {
+      max-width: 1580px;
+      padding-left: clamp(20px, 2.8vw, 36px);
+      padding-right: clamp(20px, 2.8vw, 36px);
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 2;
+      height: 142px;
+      background-color: #5b4d46;
+      background-image:
+        linear-gradient(90deg, rgba(56, 12, 12, 0.86) 0%, rgba(68, 30, 26, 0.62) 52%, rgba(38, 20, 18, 0.82) 100%),
+        url("assets/hero-banner.jpg");
+      background-size: cover;
+      background-position: center 42%;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+    }
+
+    .site-header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(22, 9, 9, 0.1) 0%, rgba(22, 9, 9, 0.26) 100%);
+      pointer-events: none;
+    }
+
+    .site-header__inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .site-brand {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .site-brand__crest {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .site-brand__line {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .site-brand__uni {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.26);
+    }
+
+    .site-brand__sep {
+      width: 1px;
+      height: 24px;
+      background: rgba(235, 217, 182, 0.55);
+      align-self: center;
+    }
+
+    .site-brand__sys {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #f6e4bc;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.26);
+    }
+
+    .site-brand__sub {
+      margin-top: 6px;
+      font-size: 12.5px;
+      letter-spacing: 0.1em;
+      color: rgba(247, 240, 232, 0.82);
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .header-user-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: rgba(246, 238, 228, 0.85);
+    }
+
+    .header-user-bar a {
+      color: rgba(246, 238, 228, 0.85);
+    }
+
+    .header-user-bar a:hover {
+      color: #f4d694;
+    }
+
+    .wm-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #f0d08a;
+      font-size: 11.5px;
+    }
+
+    /* 主导航条（深朱红 #7f0100 通栏，50px 高度） */
+    .main-nav {
+      background-color: var(--crimson-800);
+      border-bottom: 1px solid #660100;
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      box-shadow: 0 2px 10px rgba(48, 8, 8, 0.14);
+    }
+
+    .main-nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 50px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-links a {
+      display: flex;
+      align-items: center;
+      height: 50px;
+      padding: 0 18px;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .nav-links a.is-active {
+      background-color: var(--crimson-600);
+      color: #ffffff;
+    }
+
+    .nav-links a.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background-color: #f0cf88;
+    }
+
+    .nav-right-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 12.5px;
+      color: rgba(255, 240, 224, 0.86);
+      flex-shrink: 0;
+    }
+
+    /* ========================================================================
+       统一检索核心区（宽松 8pt 间距体系 + 无边有界轻量筛选）
+       ======================================================================== */
+    .search-band {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(180deg, #f2e8da 0%, rgba(250, 247, 241, 0.35) 100%);
+      border-bottom: 1px solid #e4d8c6;
+      padding: 36px 0 40px;
+    }
+
+    .search-card {
+      background: var(--surface-0);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--crimson-800);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+      padding: 28px 36px 26px;
+    }
+
+    .search-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .scope-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .scope-tab {
+      height: 36px;
+      padding: 0 15px;
+      border-radius: var(--radius-xs);
+      border: 1px solid transparent;
+      background: var(--surface-1);
+      color: var(--ink-700);
+      font-size: 13.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .scope-tab:hover {
+      color: var(--crimson-800);
+      background: var(--crimson-50);
+    }
+
+    .scope-tab.is-active {
+      background: var(--crimson-800);
+      color: #ffffff;
+    }
+
+    .scope-tab__count {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      opacity: 0.78;
+    }
+
+    .engine-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xs);
+      padding: 3px;
+    }
+
+    .engine-switch button {
+      border: none;
+      background: transparent;
+      color: var(--ink-500);
+      padding: 5px 12px;
+      border-radius: var(--radius-xs);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .engine-switch button.is-active {
+      background: #ffffff;
+      color: var(--crimson-800);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* 主搜索框 */
+    .search-bar-row {
+      display: flex;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    .search-bar {
+      flex: 1;
+      display: flex;
+      align-items: stretch;
+      border: 1.5px solid var(--crimson-800);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      overflow: hidden;
+      transition: box-shadow 0.18s ease;
+    }
+
+    .search-bar:focus-within {
+      box-shadow: 0 0 0 3px rgba(127, 1, 0, 0.1);
+    }
+
+    .search-bar__field {
+      width: 140px;
+      border: none;
+      border-right: 1px solid var(--border-subtle);
+      background: var(--surface-1);
+      color: var(--ink-900);
+      padding: 0 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .search-bar__input {
+      flex: 1;
+      height: 48px;
+      border: none;
+      padding: 0 18px;
+      font-size: 15px;
+      color: var(--ink-900);
+      outline: none;
+      background: transparent;
+    }
+
+    .search-bar__input::placeholder {
+      color: var(--ink-400);
+    }
+
+    .search-bar__clear {
+      border: none;
+      background: transparent;
+      color: var(--ink-400);
+      padding: 0 12px;
+      display: none;
+      align-items: center;
+    }
+
+    .search-bar__clear.is-visible {
+      display: inline-flex;
+    }
+
+    .search-bar__clear:hover {
+      color: var(--crimson-800);
+    }
+
+    .search-bar__submit {
+      width: 132px;
+      border: none;
+      background: var(--crimson-800);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .search-bar__submit:hover {
+      background: var(--crimson-700);
+    }
+
+    .filter-toggle-btn {
+      height: 51px;
+      padding: 0 18px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-0);
+      color: var(--ink-700);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .filter-toggle-btn:hover,
+    .filter-toggle-btn.is-open {
+      border-color: var(--gold-500);
+      background: var(--gold-50);
+      color: var(--gold-700);
+    }
+
+    /* 热搜词行 */
+    .hot-keywords {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      font-size: 12.5px;
+      color: var(--ink-500);
+      flex-wrap: wrap;
+    }
+
+    .hot-keywords__chip {
+      border: none;
+      background: transparent;
+      color: var(--ink-700);
+      padding: 3px 8px;
+      border-radius: var(--radius-xs);
+    }
+
+    .hot-keywords__chip:hover {
+      color: var(--crimson-800);
+      background: var(--crimson-50);
+    }
+
+    /* 单行清爽历史时期与年份筛选 */
+    .quick-era-bar {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    .quick-era-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .facet-label {
+      color: var(--ink-500);
+      font-weight: 600;
+      margin-right: 6px;
+      font-size: 12.5px;
+    }
+
+    .facet-chip {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: var(--radius-xs);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-700);
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .facet-chip:hover {
+      background: var(--surface-1);
+      color: var(--crimson-800);
+    }
+
+    .facet-chip.is-active {
+      background: var(--crimson-50);
+      border-color: rgba(127, 1, 0, 0.28);
+      color: var(--crimson-800);
+      font-weight: 600;
+    }
+
+    .year-range {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-500);
+      font-size: 12.5px;
+    }
+
+    .year-range input {
+      width: 78px;
+      height: 30px;
+      padding: 0 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xs);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-900);
+      background: var(--paper-bg);
+    }
+
+    .year-range input:focus {
+      outline: none;
+      border-color: var(--crimson-800);
+      background: #ffffff;
+    }
+
+    /* 可折叠专题标签筛选抽屉 */
+    .tag-drawer {
+      margin-top: 14px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .tag-drawer.is-collapsed {
+      display: none;
+    }
+
+    .tag-drawer__items {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ========================================================================
+       主体编排：全宽精选展陈 + 经典三栏学术检索工作台（左分面 / 中结果 / 右榜单）
+       ======================================================================== */
+    .workspace {
+      position: relative;
+      z-index: 2;
+      padding: 36px 0 56px;
+    }
+
+    #featuredSection,
+    #resultsSection,
+    #atlasBand,
+    #rankSidebar {
+      scroll-margin-top: 68px;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 236px minmax(0, 1fr) 304px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .section-head {
+      margin-bottom: 20px;
+      padding-bottom: 11px;
+    }
+
+    .section-head__title {
+      font-size: 18.5px;
+    }
+
+    .section-head__title::after {
+      bottom: -12px;
+    }
+
+    /* 精选馆藏推荐区（全宽 4 列对称展陈） */
+    .featured-section {
+      margin-bottom: 40px;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    /* 左侧分面导航栏（参考中国知网 / 国家数字图书馆经典左侧筛选树） */
+    .left-facet-rail {
+      position: sticky;
+      top: 68px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .facet-card {
+      background: var(--surface-0);
+      border: 1px solid var(--border-subtle);
+      border-top: 2px solid var(--crimson-800);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 1px 4px rgba(102, 16, 16, 0.04);
+      padding: 16px 16px 14px;
+    }
+
+    .facet-card--gold {
+      border-top-color: var(--gold-500);
+    }
+
+    .facet-card__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .facet-card__title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-900);
+      letter-spacing: 0.03em;
+    }
+
+    .facet-card__reset {
+      border: none;
+      background: none;
+      padding: 0;
+      font-size: 11.5px;
+      color: var(--ink-400);
+    }
+
+    .facet-card__reset:hover {
+      color: var(--crimson-800);
+    }
+
+    .facet-tree {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .facet-tree__btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 7px 10px;
+      border-radius: var(--radius-xs);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-700);
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .facet-tree__btn::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: var(--bar-pct, 0%);
+      background: rgba(127, 1, 0, 0.045);
+      pointer-events: none;
+      transition: width 0.25s ease;
+    }
+
+    .facet-tree__btn:hover {
+      background: var(--crimson-50);
+      color: var(--crimson-800);
+    }
+
+    .facet-tree__btn.is-active {
+      background: var(--crimson-800);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .facet-tree__btn.is-active::before {
+      display: none;
+    }
+
+    .facet-tree__name {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .facet-tree__dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold-500);
+      flex-shrink: 0;
+      opacity: 0.7;
+    }
+
+    .facet-tree__btn.is-active .facet-tree__dot {
+      background: #f6dc9f;
+      opacity: 1;
+    }
+
+    .facet-tree__count {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-400);
+      flex-shrink: 0;
+    }
+
+    .facet-tree__btn.is-active .facet-tree__count {
+      color: rgba(255, 244, 224, 0.9);
+    }
+
+    .facet-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .facet-pill {
+      padding: 5px 10px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-subtle);
+      background: var(--paper-bg);
+      color: var(--ink-700);
+      font-size: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .facet-pill:hover {
+      border-color: var(--crimson-800);
+      color: var(--crimson-800);
+      background: var(--crimson-50);
+    }
+
+    .facet-pill.is-active {
+      background: var(--crimson-800);
+      border-color: var(--crimson-800);
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .featured-card {
+      background: var(--surface-0);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 1px 4px rgba(102, 16, 16, 0.04);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-std), box-shadow 0.2s var(--ease-std), border-color 0.2s ease;
+    }
+
+    .featured-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-500);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .featured-card__media {
+      position: relative;
+      height: 176px;
+      background: #2e2422;
+      overflow: hidden;
+    }
+
+    .featured-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s var(--ease-std);
+    }
+
+    .featured-card:hover .featured-card__media img {
+      transform: scale(1.03);
+    }
+
+    .featured-card__stamp {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 3px 9px;
+      background: rgba(127, 1, 0, 0.9);
+      color: #f8e9ca;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius-xs);
+    }
+
+    .featured-card__fmt {
+      position: absolute;
+      right: 12px;
+      bottom: 10px;
+      padding: 2px 8px;
+      background: rgba(24, 18, 16, 0.78);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      border-radius: var(--radius-xs);
+    }
+
+    .featured-card__body {
+      padding: 18px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .featured-card__title {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.56;
+      color: var(--ink-900);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .featured-card:hover .featured-card__title {
+      color: var(--crimson-800);
+    }
+
+    .featured-card__meta {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-500);
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* 检索结果工具栏 */
+    .results-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--surface-0);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 1px 4px rgba(102, 16, 16, 0.04);
+      padding: 13px 20px;
+      margin-bottom: 20px;
+      border-radius: var(--radius-sm);
+      flex-wrap: wrap;
+    }
+
+    .results-toolbar__stat {
+      font-size: 13.5px;
+      color: var(--ink-700);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .results-toolbar__stat strong {
+      color: var(--crimson-800);
+      font-family: var(--font-mono);
+      font-size: 15px;
+    }
+
+    .active-filter-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      background: var(--crimson-50);
+      border: 1px solid var(--crimson-100);
+      color: var(--crimson-800);
+      font-size: 12px;
+      border-radius: var(--radius-xs);
+    }
+
+    .active-filter-tag button {
+      border: none;
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .results-toolbar__controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sort-select {
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xs);
+      background: #ffffff;
+      color: var(--ink-700);
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xs);
+      overflow: hidden;
+    }
+
+    .view-toggle button {
+      height: 32px;
+      width: 36px;
+      border: none;
+      background: #ffffff;
+      color: var(--ink-500);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .view-toggle button + button {
+      border-left: 1px solid var(--border-strong);
+    }
+
+    .view-toggle button.is-active {
+      background: var(--crimson-800);
+      color: #ffffff;
+    }
+
+    /* 检索结果列表 */
+    .results-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .results-list.is-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .res-item {
+      background: var(--surface-0);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 1px 4px rgba(102, 16, 16, 0.04);
+      padding: 22px 26px;
+      display: grid;
+      grid-template-columns: 184px minmax(0, 1fr);
+      gap: 24px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .res-item:hover {
+      border-color: #c7b8a3;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .results-list.is-grid .res-item {
+      grid-template-columns: 1fr;
+      padding: 20px;
+      gap: 16px;
+    }
+
+    .res-item__thumb {
+      position: relative;
+      height: 128px;
+      border-radius: var(--radius-xs);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: #2b2321;
+      cursor: pointer;
+    }
+
+    .results-list.is-grid .res-item__thumb {
+      height: 176px;
+    }
+
+    .res-item__thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .res-item__thumb-badge {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      background: rgba(24, 18, 16, 0.8);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: var(--radius-xs);
+    }
+
+    .res-item__head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .res-item__code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-500);
+      background: var(--surface-1);
+      padding: 2px 8px;
+      border-radius: var(--radius-xs);
+    }
+
+    .res-item__era {
+      font-size: 12px;
+      color: var(--gold-700);
+    }
+
+    .res-item__title {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--ink-900);
+      cursor: pointer;
+    }
+
+    .res-item__title:hover {
+      color: var(--crimson-800);
+    }
+
+    .res-item__title mark,
+    .res-item__summary mark {
+      background: #fae8be;
+      color: var(--crimson-900);
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    .res-item__summary {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: var(--ink-700);
+      line-height: 1.78;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .res-item__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 13px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .res-tags {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .res-tag {
+      font-size: 12px;
+      color: var(--ink-500);
+      cursor: pointer;
+    }
+
+    .res-tag:hover {
+      color: var(--crimson-800);
+      text-decoration: underline;
+    }
+
+    .res-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .res-stat-text {
+      font-size: 12px;
+      color: var(--ink-400);
+      margin-right: 6px;
+    }
+
+    /* 分页栏 */
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 28px;
+      padding: 14px 20px;
+      background: var(--surface-0);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 1px 4px rgba(102, 16, 16, 0.04);
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      color: var(--ink-500);
+    }
+
+    .pagination__pages {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .page-btn {
+      min-width: 32px;
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink-700);
+      border-radius: var(--radius-xs);
+      font-size: 12.5px;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .page-btn.is-active {
+      background: var(--crimson-800);
+      border-color: var(--crimson-800);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* 右侧辅助栏（Sticky 吸顶，与中栏检索结果始终视觉对齐） */
+    .sidebar {
+      position: sticky;
+      top: 68px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .side-card {
+      background: var(--surface-0);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 1px 4px rgba(102, 16, 16, 0.04);
+      padding: 18px 20px 20px;
+    }
+
+    .side-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border-strong);
+      margin-bottom: 14px;
+    }
+
+    .side-tab {
+      position: relative;
+      border: none;
+      background: none;
+      padding: 0 0 10px;
+      margin-right: 22px;
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink-500);
+    }
+
+    .side-tab.is-active {
+      color: var(--ink-900);
+    }
+
+    .side-tab.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 3px;
+      background: var(--crimson-800);
+    }
+
+    .rank-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rank-item {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 11px;
+      cursor: pointer;
+    }
+
+    .rank-num {
+      width: 22px;
+      height: 22px;
+      margin-top: 1px;
+      border-radius: var(--radius-xs);
+      background: var(--surface-2);
+      color: var(--ink-700);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rank-num.is-top1 { background: var(--crimson-800); color: #ffffff; }
+    .rank-num.is-top2 { background: var(--gold-500); color: #ffffff; }
+    .rank-num.is-top3 { background: #a87b32; color: #ffffff; }
+
+    .rank-title {
+      font-size: 13.5px;
+      color: var(--ink-900);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .rank-item:hover .rank-title {
+      color: var(--crimson-800);
+    }
+
+    .rank-metric {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-500);
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .tag-cloud__btn {
+      padding: 5px 11px;
+      background: var(--paper-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xs);
+      font-size: 12.5px;
+      color: var(--ink-700);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag-cloud__btn span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-400);
+    }
+
+    .tag-cloud__btn:hover,
+    .tag-cloud__btn.is-active {
+      background: var(--crimson-50);
+      border-color: var(--crimson-800);
+      color: var(--crimson-800);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat-cell {
+      background: var(--paper-bg);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--crimson-800);
+      padding: 13px 14px;
+      border-radius: var(--radius-xs);
+    }
+
+    .stat-cell:nth-child(2) { border-left-color: var(--gold-500); }
+    .stat-cell:nth-child(3) { border-left-color: #2c527a; }
+    .stat-cell:nth-child(4) { border-left-color: #2f6b4e; }
+
+    .stat-cell__num {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-900);
+      line-height: 1.2;
+    }
+
+    .stat-cell__label {
+      font-size: 12px;
+      color: var(--ink-500);
+      margin-top: 4px;
+    }
+
+    .notice-box {
+      margin-top: 16px;
+      padding: 13px 15px;
+      background: var(--gold-50);
+      border: 1px solid var(--gold-200);
+      border-radius: var(--radius-xs);
+      font-size: 12px;
+      color: var(--ink-700);
+      line-height: 1.72;
+    }
+
+    /* 全格式在线预览弹窗 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(20, 15, 14, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .preview-modal {
+      width: 100%;
+      max-width: 1160px;
+      height: min(86vh, 780px);
+      background: var(--surface-0);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(229, 213, 181, 0.35);
+    }
+
+    .preview-modal__header {
+      height: 56px;
+      padding: 0 22px;
+      background: #231817;
+      color: #f6f2eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 2px solid var(--crimson-800);
+      flex-shrink: 0;
+    }
+
+    .preview-modal__title {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-modal__body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      min-height: 0;
+    }
+
+    .preview-stage {
+      position: relative;
+      background: #2d2927;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .preview-toolbar {
+      height: 42px;
+      padding: 0 18px;
+      background: #1f1b1a;
+      color: #cfc6bc;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .preview-canvas {
+      position: relative;
+      flex: 1;
+      overflow: auto;
+      padding: 28px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .preview-wm-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      background-repeat: repeat;
+    }
+
+    .doc-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      background: #fcfaf4;
+      color: #241f1c;
+      padding: 44px 48px 92px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      border: 1px solid #d7ceb8;
+      font-family: var(--font-serif);
+    }
+
+    .doc-sheet__red-head {
+      text-align: center;
+      color: #9b1518;
+      border-bottom: 2px solid #9b1518;
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+    }
+
+    .doc-sheet__red-head h3 {
+      margin: 0;
+      font-size: 19px;
+      letter-spacing: 0.14em;
+    }
+
+    .doc-sheet__red-head span {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #7c5e54;
+    }
+
+    .doc-sheet p {
+      font-size: 14.5px;
+      line-height: 2.05;
+      text-indent: 2em;
+      margin: 0 0 14px;
+    }
+
+    .doc-sheet__seal {
+      position: absolute;
+      right: 40px;
+      bottom: 20px;
+      width: 72px;
+      height: 72px;
+      border: 2px solid rgba(155, 21, 24, 0.45);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 10px;
+      color: rgba(155, 21, 24, 0.55);
+      line-height: 1.3;
+      transform: rotate(-14deg);
+      pointer-events: none;
+    }
+
+    .video-stage {
+      width: 100%;
+      max-width: 720px;
+      margin: auto;
+      background: #12100f;
+      border-radius: var(--radius-xs);
+      overflow: hidden;
+    }
+
+    .video-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    .video-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.88;
+    }
+
+    .video-play-btn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2px solid rgba(246, 228, 188, 0.85);
+      background: rgba(127, 1, 0, 0.82);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-controls {
+      padding: 14px 18px;
+      background: #191514;
+      color: #e6dfd6;
+      font-size: 12px;
+    }
+
+    .progress-track {
+      height: 5px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 3px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 34%;
+      height: 100%;
+      background: var(--gold-500);
+    }
+
+    .audio-stage {
+      width: 100%;
+      max-width: 680px;
+      margin: auto;
+      background: #fcfaf6;
+      border: 1px solid #d5ccb8;
+      border-radius: var(--radius-xs);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .audio-hero {
+      display: grid;
+      grid-template-columns: 204px 1fr;
+      background: #241918;
+      color: #f7f3ec;
+    }
+
+    .audio-hero img {
+      width: 100%;
+      height: 168px;
+      object-fit: cover;
+    }
+
+    .audio-hero__ctrl {
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .waveform {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 36px;
+      margin: 10px 0;
+    }
+
+    .waveform span {
+      flex: 1;
+      background: rgba(235, 210, 158, 0.35);
+      border-radius: 1px;
+    }
+
+    .waveform span.is-played {
+      background: var(--gold-500);
+    }
+
+    .audio-transcript {
+      padding: 20px 24px;
+      font-size: 13.5px;
+      color: var(--ink-700);
+      line-height: 1.9;
+    }
+
+    .preview-meta {
+      background: var(--paper-bg);
+      border-left: 1px solid var(--border-subtle);
+      padding: 20px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .meta-dl {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      font-size: 12.5px;
+    }
+
+    .meta-dl dt {
+      color: var(--ink-500);
+      margin-bottom: 2px;
+    }
+
+    .meta-dl dd {
+      margin: 0;
+      color: var(--ink-900);
+      font-weight: 500;
+    }
+
+    /* 十类红色基因馆藏全景索引通栏（与顶部检索带首尾呼应，收束下半版面） */
+    .collection-atlas-band {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(180deg, #f4ece0 0%, #ebe0ce 100%);
+      border-top: 1px solid #dfd1bc;
+      padding: 40px 0 48px;
+    }
+
+    .atlas-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .atlas-card {
+      background: var(--surface-0);
+      border: 1px solid var(--border-subtle);
+      border-top: 2px solid transparent;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 1px 4px rgba(102, 16, 16, 0.04);
+      padding: 16px 18px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.18s var(--ease-std), border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .atlas-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      border-top-color: var(--crimson-800);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .atlas-card.is-active {
+      background: var(--crimson-50);
+      border-color: rgba(127, 1, 0, 0.32);
+      border-top-color: var(--crimson-800);
+    }
+
+    .atlas-card__top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .atlas-card__name {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink-900);
+    }
+
+    .atlas-card:hover .atlas-card__name,
+    .atlas-card.is-active .atlas-card__name {
+      color: var(--crimson-800);
+    }
+
+    .atlas-card__num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-700);
+    }
+
+    .atlas-card__desc {
+      font-size: 12px;
+      color: var(--ink-500);
+      line-height: 1.55;
+    }
+
+    /* 宽屏右侧悬浮快捷锚点条 */
+    .float-dock {
+      position: fixed;
+      right: 16px;
+      bottom: 84px;
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      backdrop-filter: blur(6px);
+    }
+
+    .float-dock a,
+    .float-dock button {
+      width: 44px;
+      height: 44px;
+      border: none;
+      background: transparent;
+      color: var(--ink-600, #554f4a);
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .float-dock a + a,
+    .float-dock a + button,
+    .float-dock button + a,
+    .float-dock button + button {
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .float-dock a:hover,
+    .float-dock button:hover {
+      background: var(--crimson-800);
+      color: #ffffff;
+    }
+
+    /* 两侧极淡若隐若现主题线条画（左：哈军工经典大屋顶与祥云；右：船海罗盘与海流波纹） */
+    .ambient-lineart {
+      position: fixed;
+      top: 52px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .ambient-lineart__side {
+      position: absolute;
+      top: 50%;
+      width: clamp(240px, 21.5vw, 400px);
+      height: auto;
+      transform: translateY(-48%);
+      opacity: 0.25;
+      color: #8b1212;
+    }
+
+    .ambient-lineart__side--left {
+      left: -6px;
+      -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.84) 58%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.84) 58%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    .ambient-lineart__side--right {
+      right: -6px;
+      -webkit-mask-image: linear-gradient(270deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.84) 58%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(270deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.84) 58%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    /* 页脚（传统深朱红通栏） */
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      background-color: var(--crimson-800);
+      color: rgba(255, 245, 236, 0.88);
+      padding: 36px 0 32px;
+      border-top: 3px solid var(--gold-500);
+      font-size: 12.5px;
+    }
+
+    .site-footer__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: #f6dc9f;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 1400px) {
+      .float-dock {
+        display: none;
+      }
+    }
+
+    @media (max-width: 1240px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr) 296px;
+        gap: 24px;
+      }
+      .left-facet-rail {
+        display: none;
+      }
+      .featured-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .atlas-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .sidebar {
+        position: static;
+      }
+      .preview-modal__body {
+        grid-template-columns: 1fr;
+      }
+      .preview-meta {
+        display: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .ambient-lineart {
+        display: none;
+      }
+      .featured-grid,
+      .results-list.is-grid {
+        grid-template-columns: 1fr;
+      }
+      .atlas-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .res-item {
+        grid-template-columns: 1fr;
+      }
+      .search-card {
+        padding: 20px;
+      }
+      .site-header {
+        height: auto;
+        padding: 22px 0;
+      }
+      .site-header__inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .header-right {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 全页极淡防截屏身份水印层 -->
+  <div class="watermark-overlay" id="pageWatermark" aria-hidden="true"></div>
+
+  <!-- 两侧极淡若隐若现主题线条画装饰（朱砂红 + 鎏金双色单线稿，不遮挡内容） -->
+  <div class="ambient-lineart" aria-hidden="true">
+    <!-- 左侧：哈军工历史建筑歇山大屋顶飞檐 + 祥云回纹双色单线稿 -->
+    <svg class="ambient-lineart__side ambient-lineart__side--left" viewBox="0 0 360 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- 鎏金辅助纹样：祥云、基准线与回纹角饰 -->
+      <g stroke="#b07518" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-10 98 C36 98, 56 76, 94 76 C122 76, 134 92, 114 104 C98 114, 78 102, 86 92 C92 84, 110 88, 128 96 C158 108, 198 104, 232 88" stroke-width="1.35" opacity="0.9"/>
+        <path d="M12 126 C52 126, 78 112, 118 116 C148 119, 174 134, 214 126" stroke-width="1" stroke-dasharray="4 5" opacity="0.8"/>
+        <path d="M168 62 C188 52, 212 52, 224 64 C232 72, 220 82, 206 78 C196 75, 202 64, 216 68 C236 74, 260 70, 286 58" stroke-width="1.1" opacity="0.78"/>
+        <line x1="28" y1="36" x2="28" y2="720" stroke-width="0.95" stroke-dasharray="3 6" opacity="0.65"/>
+        <path d="M18 46 H42 V64 H32 V54 H22" stroke-width="1.2" opacity="0.85"/>
+        <path d="M18 708 H42 V690 H32 V700 H22" stroke-width="1.2" opacity="0.85"/>
+        <path d="M-10 632 C54 618, 102 644, 162 630 C210 618, 246 636, 294 626" stroke-width="1.05" opacity="0.78"/>
+        <path d="M18 656 C66 646, 114 664, 174 652 C214 644, 244 656, 276 648" stroke-width="0.9" stroke-dasharray="5 5" opacity="0.65"/>
+      </g>
+      <!-- 朱砂红主线稿：哈军工经典大楼歇山大屋顶与拱券立面 -->
+      <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <!-- 主歇山大屋顶正脊与鸱吻 -->
+        <path d="M22 238 H186" stroke-width="1.8"/>
+        <path d="M22 244 H186" stroke-width="1.05"/>
+        <path d="M22 238 C16 232, 16 222, 24 220 C29 219, 32 225, 28 232" stroke-width="1.35"/>
+        <path d="M186 238 C192 232, 192 222, 184 220 C179 219, 176 225, 180 232" stroke-width="1.35"/>
+        <!-- 屋顶飞檐曲线（上层重檐） -->
+        <path d="M22 238 C8 268, -6 292, -18 302" stroke-width="1.45"/>
+        <path d="M186 238 C206 272, 234 294, 266 296 C254 304, 236 308, 216 308 H-16" stroke-width="1.6"/>
+        <path d="M-16 314 H226 C244 314, 258 309, 270 300" stroke-width="1.05"/>
+        <!-- 屋面瓦楞细线 -->
+        <path d="M52 244 C46 272, 40 292, 34 308" stroke-width="0.85" opacity="0.78"/>
+        <path d="M84 244 C82 272, 80 292, 78 308" stroke-width="0.85" opacity="0.78"/>
+        <path d="M118 244 C122 272, 126 292, 132 308" stroke-width="0.85" opacity="0.78"/>
+        <path d="M152 244 C162 272, 174 292, 188 308" stroke-width="0.85" opacity="0.78"/>
+        <path d="M174 244 C188 272, 206 292, 228 305" stroke-width="0.85" opacity="0.78"/>
+
+        <!-- 斗拱与额枋装饰带 -->
+        <line x1="-10" y1="326" x2="224" y2="326" stroke-width="1.2"/>
+        <line x1="-10" y1="336" x2="224" y2="336" stroke-width="1"/>
+        <path d="M16 314 V336 M46 314 V336 M76 314 V336 M106 314 V336 M136 314 V336 M166 314 V336 M196 314 V336" stroke-width="0.95" opacity="0.82"/>
+
+        <!-- 建筑主体立柱与经典半圆拱券窗 -->
+        <line x1="-10" y1="336" x2="-10" y2="532" stroke-width="1.2"/>
+        <line x1="214" y1="336" x2="214" y2="532" stroke-width="1.45"/>
+        <line x1="224" y1="336" x2="224" y2="532" stroke-width="0.95"/>
+        <rect x="6" y="336" width="12" height="196" stroke-width="1.05"/>
+        <rect x="98" y="336" width="12" height="196" stroke-width="1.05"/>
+        <rect x="190" y="336" width="12" height="196" stroke-width="1.05"/>
+
+        <!-- 二层双拱券窗 -->
+        <path d="M34 426 V376 A24 24 0 0 1 82 376 V426 Z" stroke-width="1.35"/>
+        <path d="M42 426 V380 A16 16 0 0 1 74 380 V426" stroke-width="0.9" opacity="0.85"/>
+        <line x1="58" y1="352" x2="58" y2="426" stroke-width="0.85" opacity="0.8"/>
+        <line x1="34" y1="392" x2="82" y2="392" stroke-width="0.85" opacity="0.8"/>
+
+        <path d="M126 426 V376 A24 24 0 0 1 174 376 V426 Z" stroke-width="1.35"/>
+        <path d="M134 426 V380 A16 16 0 0 1 166 380 V426" stroke-width="0.9" opacity="0.85"/>
+        <line x1="150" y1="352" x2="150" y2="426" stroke-width="0.85" opacity="0.8"/>
+        <line x1="126" y1="392" x2="174" y2="392" stroke-width="0.85" opacity="0.8"/>
+
+        <!-- 层间腰线 -->
+        <line x1="-10" y1="438" x2="236" y2="438" stroke-width="1.2"/>
+        <line x1="-10" y1="444" x2="236" y2="444" stroke-width="0.9"/>
+
+        <!-- 一层拱门与长窗 -->
+        <path d="M34 532 V478 A24 24 0 0 1 82 478 V532" stroke-width="1.3"/>
+        <path d="M126 532 V478 A24 24 0 0 1 174 478 V532" stroke-width="1.3"/>
+        <line x1="58" y1="454" x2="58" y2="532" stroke-width="0.85" opacity="0.78"/>
+        <line x1="150" y1="454" x2="150" y2="532" stroke-width="0.85" opacity="0.78"/>
+
+        <!-- 侧翼低层飞檐延伸 -->
+        <path d="M214 402 C242 418, 272 426, 304 424 C290 432, 272 435, 250 435 H214" stroke-width="1.3"/>
+        <line x1="252" y1="435" x2="252" y2="532" stroke-width="1.15"/>
+        <path d="M262 532 V472 A14 14 0 0 1 290 472 V532" stroke-width="1" opacity="0.82"/>
+
+        <!-- 须弥台基与底部波纹主线 -->
+        <line x1="-16" y1="532" x2="318" y2="532" stroke-width="1.55"/>
+        <line x1="-16" y1="544" x2="306" y2="544" stroke-width="1.1"/>
+        <line x1="-16" y1="556" x2="288" y2="556" stroke-width="0.95" opacity="0.85"/>
+        <path d="M-10 612 C42 598, 86 626, 142 612 C192 599, 232 622, 286 608" stroke-width="1.2" opacity="0.82"/>
+      </g>
+    </svg>
+
+    <!-- 右侧：“三海一核”航海经纬罗盘 + 极简远航舰影 + 测绘海流波纹双色单线稿 -->
+    <svg class="ambient-lineart__side ambient-lineart__side--right" viewBox="0 0 360 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- 鎏金辅助线：经纬虚线、刻度环、海流等值副线与角饰 -->
+      <g stroke="#b07518" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="332" y1="36" x2="332" y2="720" stroke-width="0.95" stroke-dasharray="3 6" opacity="0.65"/>
+        <path d="M342 46 H318 V64 H328 V54 H338" stroke-width="1.2" opacity="0.85"/>
+        <path d="M342 708 H318 V690 H328 V700 H338" stroke-width="1.2" opacity="0.85"/>
+        <circle cx="298" cy="212" r="144" stroke-width="0.95" stroke-dasharray="3 5" opacity="0.85"/>
+        <circle cx="298" cy="212" r="64" stroke-width="1" stroke-dasharray="5 4" opacity="0.8"/>
+        <line x1="184" y1="98" x2="366" y2="280" stroke-width="0.95" stroke-dasharray="4 5" opacity="0.75"/>
+        <line x1="184" y1="326" x2="366" y2="144" stroke-width="0.95" stroke-dasharray="4 5" opacity="0.75"/>
+        <path d="M98 144 C164 166, 224 176, 366 154" stroke-width="1" opacity="0.75"/>
+        <path d="M88 286 C168 258, 242 254, 368 274" stroke-width="1" opacity="0.75"/>
+        <path d="M98 548 C144 532, 190 562, 246 548 C294 536, 326 556, 368 544" stroke-width="1.15" opacity="0.88"/>
+        <path d="M118 578 C166 562, 212 590, 266 576 C308 566, 336 582, 368 574" stroke-width="1" opacity="0.78"/>
+        <path d="M128 656 C174 642, 218 668, 270 654 C312 642, 340 658, 368 650" stroke-width="1.05" opacity="0.75"/>
+        <path d="M168 684 C214 672, 256 692, 312 680 C336 674, 354 682, 368 678" stroke-width="0.9" stroke-dasharray="5 5" opacity="0.65"/>
+      </g>
+      <!-- 朱砂红主线稿：罗盘主环、星芒指针、舰影与主波纹 -->
+      <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="298" cy="212" r="158" stroke-width="1.35" opacity="0.92"/>
+        <circle cx="298" cy="212" r="106" stroke-width="1.15" opacity="0.88"/>
+        <circle cx="298" cy="212" r="18" stroke-width="1.35"/>
+        <line x1="112" y1="212" x2="372" y2="212" stroke-width="1.05" opacity="0.85"/>
+        <line x1="298" y1="34" x2="298" y2="392" stroke-width="1.05" opacity="0.85"/>
+        <path d="M298 118 L310 200 L356 212 L310 224 L298 306 L286 224 L204 212 L286 200 Z" stroke-width="1.35"/>
+        <path d="M140 212 H152 M150 156 L160 160 M176 108 L184 116 M224 74 L229 84 M298 54 V66" stroke-width="1.25" opacity="0.88"/>
+        <path d="M150 268 L160 264 M176 316 L184 308 M224 350 L229 340 M298 370 V358" stroke-width="1.25" opacity="0.88"/>
+
+        <!-- 中部：极简舰船远航剪影线稿 -->
+        <path d="M92 468 L134 446 H220 L236 416 H274 L284 388 H318 L328 416 H368" stroke-width="1.55"/>
+        <path d="M116 482 L92 468 H368" stroke-width="1.45"/>
+        <path d="M156 446 L168 428 H218" stroke-width="1.15"/>
+        <line x1="296" y1="388" x2="296" y2="338" stroke-width="1.35"/>
+        <line x1="278" y1="356" x2="314" y2="356" stroke-width="1.15"/>
+        <line x1="286" y1="370" x2="306" y2="370" stroke-width="1.05"/>
+        <line x1="296" y1="344" x2="254" y2="416" stroke-width="0.9" opacity="0.8"/>
+        <line x1="296" y1="344" x2="332" y2="416" stroke-width="0.9" opacity="0.8"/>
+        <line x1="128" y1="458" x2="358" y2="458" stroke-width="0.95" opacity="0.8"/>
+
+        <!-- 下半部：海流主波纹与中式海水卷纹 -->
+        <path d="M62 496 C106 482, 146 508, 196 496 C246 484, 286 508, 368 492" stroke-width="1.5"/>
+        <path d="M76 520 C122 504, 168 534, 222 520 C272 507, 308 530, 368 518" stroke-width="1.3" opacity="0.92"/>
+        <path d="M164 620 C184 596, 218 596, 232 614 C242 626, 228 640, 214 634 C202 628, 208 614, 222 618 C246 626, 276 604, 314 612 C336 616, 352 626, 368 622" stroke-width="1.3" opacity="0.88"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 1. 机构形象横幅（协和 dwxcb.hrbeu.edu.cn，采用官方真校徽） -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="site-brand">
+        <img class="site-brand__crest" src="assets/heu-crest-white.png" alt="哈尔滨工程大学校徽" />
+        <div>
+          <div class="site-brand__line">
+            <span class="site-brand__uni">哈尔滨工程大学</span>
+            <span class="site-brand__sep"></span>
+            <span class="site-brand__sys">哈军工红色基因库</span>
+          </div>
+          <div class="site-brand__sub">党委宣传部 ｜ 论文 · 报刊 · 书籍 · 文物 · 影像 · 红色故事统一检索</div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="header-user-bar">
+          <span class="wm-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            张明远 (2023010428)
+          </span>
+          <span style="opacity:0.35;">|</span>
+          <a href="login.html">切换账号</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. 主导航栏（深朱红通栏） -->
+  <nav class="main-nav" aria-label="主导航">
+    <div class="container main-nav__inner">
+      <ul class="nav-links" id="mainNavLinks">
+        <li><a href="javascript:void(0)" class="is-active" data-nav-cat="all">资源总库</a></li>
+        <li><a href="javascript:void(0)" data-nav-cat="paper">论文</a></li>
+        <li><a href="javascript:void(0)" data-nav-cat="journal">报刊</a></li>
+        <li><a href="javascript:void(0)" data-nav-cat="book">书籍</a></li>
+        <li><a href="javascript:void(0)" data-nav-cat="relic">文物</a></li>
+        <li><a href="javascript:void(0)" data-nav-cat="video">视频影像</a></li>
+        <li><a href="javascript:void(0)" data-nav-cat="story">红色故事</a></li>
+        <li><a href="#featuredSection">精选推荐</a></li>
+        <li><a href="#rankSidebar">热搜与下载榜</a></li>
+      </ul>
+      <div class="nav-right-meta">
+        <span>数字馆藏总量：<strong class="mono" style="color:#f5d896;">694</strong> 件</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 3. 统一检索核心区 -->
+  <section class="search-band">
+    <div class="container">
+      <div class="search-card">
+        <div class="search-card__top">
+          <div class="scope-tabs" id="scopeTabs" role="tablist"></div>
+
+          <div class="engine-switch" title="支持从基础元数据检索平滑升级至 pgvector 混合语义检索">
+            <button type="button" class="is-active" data-mode="keyword">基础精准检索</button>
+            <button type="button" data-mode="vector">语义向量混合 (Top-K)</button>
+          </div>
+        </div>
+
+        <div class="search-bar-row">
+          <div class="search-bar">
+            <select class="search-bar__field" id="searchField" aria-label="检索字段">
+              <option value="all">全部字段</option>
+              <option value="title">资源题名</option>
+              <option value="author">作者 / 单位</option>
+              <option value="source">期刊 / 来源</option>
+              <option value="tags">专题标签</option>
+            </select>
+            <input
+              id="searchInput"
+              class="search-bar__input"
+              type="text"
+              placeholder="输入关键词检索红色论文、报刊、书籍、文物、历史影像或红色故事（如：陈赓、杨士莪、南海海流图）..."
+            />
+            <button type="button" class="search-bar__clear" id="clearSearchBtn" title="清空关键词">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <button type="button" class="search-bar__submit" id="searchBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              检索
+            </button>
+          </div>
+
+          <button type="button" class="filter-toggle-btn" id="filterToggleBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            专题标签筛选
+          </button>
+        </div>
+
+        <!-- 热门检索词 -->
+        <div class="hot-keywords">
+          <span>热门检索：</span>
+          <button type="button" class="hot-keywords__chip" data-hot="陈赓">陈赓大将</button>
+          <button type="button" class="hot-keywords__chip" data-hot="杨士莪">杨士莪</button>
+          <button type="button" class="hot-keywords__chip" data-hot="任命书">1954年任命书</button>
+          <button type="button" class="hot-keywords__chip" data-hot="海流图">南海海流图</button>
+          <button type="button" class="hot-keywords__chip" data-hot="藏品有话说">藏品有话说</button>
+          <button type="button" class="hot-keywords__chip" data-hot="两老办院">两老办院</button>
+        </div>
+
+        <!-- 单行清爽历史时期与年份筛选 -->
+        <div class="quick-era-bar">
+          <div class="quick-era-group" id="eraFilters">
+            <span class="facet-label">历史年代：</span>
+            <button type="button" class="facet-chip is-active" data-era="all">全部年代</button>
+            <button type="button" class="facet-chip" data-era="1950s">1950s 建院时期</button>
+            <button type="button" class="facet-chip" data-era="1960-1999">1960 — 1999</button>
+            <button type="button" class="facet-chip" data-era="2000-2019">2000 — 2019</button>
+            <button type="button" class="facet-chip" data-era="2020+">2020 — 至今</button>
+          </div>
+          <div class="year-range">
+            <span>年份区间</span>
+            <input type="number" id="yearStart" placeholder="1953" min="1900" max="2026" />
+            <span>—</span>
+            <input type="number" id="yearEnd" placeholder="2026" min="1900" max="2026" />
+          </div>
+        </div>
+
+        <!-- 默认折叠的专题标签筛选区 -->
+        <div class="tag-drawer is-collapsed" id="facetPanel">
+          <span class="facet-label" style="padding-top:5px;">专题标签：</span>
+          <div class="tag-drawer__items" id="tagFilters"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 主体内容区：全宽精选馆藏 + 经典三栏检索工作台 -->
+  <main class="workspace">
+    <!-- 4.1 全宽 4 列精选馆藏展陈 -->
+    <div class="container">
+      <section class="featured-section" id="featuredSection">
+        <div class="section-head">
+          <h2 class="section-head__title">
+            精选馆藏推荐
+            <span class="section-head__sub">党委宣传部 · 哈军工纪念馆重点推荐史料</span>
+          </h2>
+          <a class="section-head__more" href="javascript:void(0)" id="showAllRecBtn">查看全部馆藏 →</a>
+        </div>
+        <div class="featured-grid" id="featuredGrid"></div>
+      </section>
+    </div>
+
+    <!-- 4.2 经典三栏学术检索工作台（左分面导航 / 中检索结果 / 右榜单概览） -->
+    <div class="container workspace-grid">
+      <!-- 左栏：多维分面导航树（Sticky 吸顶） -->
+      <aside class="left-facet-rail" aria-label="多维分面筛选">
+        <div class="facet-card">
+          <div class="facet-card__head">
+            <h3 class="facet-card__title">馆藏分类导航</h3>
+            <button type="button" class="facet-card__reset" id="resetLeftFacetsBtn">重置</button>
+          </div>
+          <ul class="facet-tree" id="leftCatTree"></ul>
+        </div>
+
+        <div class="facet-card facet-card--gold">
+          <div class="facet-card__head">
+            <h3 class="facet-card__title">资源载体格式</h3>
+          </div>
+          <div class="facet-pills" id="leftMediaFilters"></div>
+        </div>
+
+        <div class="facet-card">
+          <div class="facet-card__head">
+            <h3 class="facet-card__title">历史年代脉络</h3>
+          </div>
+          <ul class="facet-tree" id="leftEraFilters"></ul>
+        </div>
+      </aside>
+
+      <!-- 中栏：核心检索结果（真实分页） -->
+      <section id="resultsSection">
+        <div class="section-head">
+          <h2 class="section-head__title">
+            统一检索结果
+            <span class="section-head__sub" id="modeHintText">当前引擎：题名 / 作者 / 出处 / 标签精准匹配</span>
+          </h2>
+        </div>
+
+        <div class="results-toolbar">
+          <div class="results-toolbar__stat">
+            <span>共检索到 <strong id="resultCount">14</strong> 条红色资源</span>
+            <span id="activeFilterChips" style="display:inline-flex;gap:8px;flex-wrap:wrap;"></span>
+          </div>
+
+          <div class="results-toolbar__controls">
+            <select class="sort-select" id="sortSelect" aria-label="排序方式">
+              <option value="default">按综合相关度</option>
+              <option value="downloads">按下载次数降序</option>
+              <option value="year_desc">按历史年代由近及远</option>
+              <option value="year_asc">按历史年代由远及近</option>
+            </select>
+
+            <div class="view-toggle" role="group" aria-label="切换视图">
+              <button type="button" class="is-active" id="viewListBtn" title="档案列表视图">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              </button>
+              <button type="button" id="viewGridBtn" title="画廊卡片视图">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-list" id="resultsList"></div>
+
+        <div class="pagination" id="paginationBar">
+          <span id="pageInfoText">显示第 1–6 条（共匹配 14 条示范记录 · 真实目录收录 694 项）</span>
+          <div class="pagination__pages" id="paginationPages"></div>
+        </div>
+      </section>
+
+      <!-- 右栏：热榜、标签与数字化概览（Sticky 吸顶） -->
+      <aside class="sidebar" id="rankSidebar">
+        <div class="side-card">
+          <div class="side-tabs" role="tablist">
+            <button type="button" class="side-tab is-active" data-rank="download">热门下载榜</button>
+            <button type="button" class="side-tab" data-rank="search">热搜关键词</button>
+          </div>
+          <ol class="rank-list" id="rankList"></ol>
+        </div>
+
+        <div class="side-card">
+          <div class="section-head" style="margin-bottom: 14px;">
+            <h3 class="section-head__title" style="font-size: 15.5px;">专题标签索引</h3>
+          </div>
+          <div class="tag-cloud" id="sideTagCloud"></div>
+        </div>
+
+        <div class="side-card">
+          <div class="section-head" style="margin-bottom: 14px;">
+            <h3 class="section-head__title" style="font-size: 15.5px;">馆藏数字化概览</h3>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-cell">
+              <div class="stat-cell__num">490</div>
+              <div class="stat-cell__label">论文与报刊文献</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-cell__num">67</div>
+              <div class="stat-cell__label">校史与红色书籍</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-cell__num">62</div>
+              <div class="stat-cell__label">影视与专题视频</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-cell__num">114</div>
+              <div class="stat-cell__label">文物与红色故事</div>
+            </div>
+          </div>
+          <div class="notice-box">
+            <strong>版权与水印声明：</strong>
+            本库资源由 MinIO 校内私有对象存储托管，在线预览与下载均自动嵌入动态身份水印，仅供校内教学科研使用。
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- 4.5 底部全宽通栏：十类红色基因馆藏全景索引（首尾呼应） -->
+  <section class="collection-atlas-band" id="atlasBand">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-head__title">
+          十类红色基因馆藏全景
+          <span class="section-head__sub">涵盖论文、报刊、书籍、文物、影像、档案与场馆十维资源体系 · 点击直达检索</span>
+        </h2>
+        <a class="section-head__more" href="javascript:void(0)" id="atlasResetBtn">查看全部馆藏 →</a>
+      </div>
+      <div class="atlas-grid" id="atlasGrid"></div>
+    </div>
+  </section>
+
+  <!-- 宽屏右侧悬浮快捷锚点 -->
+  <nav class="float-dock" aria-label="页面快捷跳转">
+    <a href="#featuredSection" title="精选馆藏">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span>精选</span>
+    </a>
+    <a href="#resultsSection" title="检索结果">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>检索</span>
+    </a>
+    <a href="#atlasBand" title="十类馆藏">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span>全景</span>
+    </a>
+    <button type="button" id="backToTopBtn" title="返回顶部">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+      <span>顶部</span>
+    </button>
+  </nav>
+
+  <!-- 5. 机构底部通栏 -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <div style="font-family:var(--font-serif);font-size:15.5px;font-weight:700;letter-spacing:0.06em;margin-bottom:6px;">
+          哈尔滨工程大学 · 哈军工红色基因库（传统设计版本）
+        </div>
+        <div style="opacity:0.82;">
+          主办单位：哈尔滨工程大学党委宣传部 ｜ 协同支持：哈军工纪念馆 · 档案馆 · 图书馆
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="http://dwxcb.hrbeu.edu.cn/" target="_blank" rel="noopener">党委宣传部主页</a>
+        <a href="index.html">现代设计版本</a>
+        <a href="login.html">统一身份认证</a>
+        <a href="admin.html">后台资源管理</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 6. 多格式在线预览弹窗 -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="preview-modal">
+      <div class="preview-modal__header">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <span class="badge badge--book" id="previewBadge">PDF</span>
+          <span class="preview-modal__title" id="previewTitle">资源在线预览</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+          <span style="font-size:12px;color:#e4c481;">已嵌入动态预览水印</span>
+          <button type="button" class="btn btn--gold btn--sm" id="modalDownloadBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            带水印下载
+          </button>
+          <button type="button" class="btn btn--sm" id="closePreviewBtn" style="background:rgba(255,255,255,0.12);color:#fff;">关闭</button>
+        </div>
+      </div>
+
+      <div class="preview-modal__body">
+        <div class="preview-stage">
+          <div class="preview-toolbar">
+            <span id="previewToolbarLeft">在线阅览模式</span>
+            <span class="mono" id="previewToolbarRight">100%</span>
+          </div>
+          <div class="preview-canvas">
+            <div class="preview-wm-layer" id="previewWmLayer" aria-hidden="true"></div>
+            <div id="previewContentMount" style="width:100%;display:flex;justify-content:center;"></div>
+          </div>
+        </div>
+
+        <aside class="preview-meta">
+          <div style="font-family:var(--font-serif);font-size:15.5px;font-weight:700;border-bottom:1px solid var(--border-strong);padding-bottom:10px;">
+            档案著录信息
+          </div>
+          <dl class="meta-dl" id="previewMetaList"></dl>
+          <div class="notice-box" style="margin-top:auto;">
+            <strong>下载水印说明：</strong><br />
+            点击下载后，服务端将实时叠加「张明远 2023010428」与时间戳水印并记录审计日志。
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts/common.js"></script>
+  <script>
+    const { CURRENT_USER, CATEGORIES, RESOURCES, HOT_SEARCHES, TAG_GROUPS, applyWatermark, showToast } = window.RedArchive;
+
+    const pageWmEl = document.getElementById("pageWatermark");
+    applyWatermark(pageWmEl, [
+      `哈军工红色基因库 · ${CURRENT_USER.name}`,
+      `${CURRENT_USER.uid} · ${CURRENT_USER.today}`
+    ], { width: 420, height: 240, color: "rgba(127, 1, 0, 0.038)", fontSize: 12 });
+
+    const state = {
+      typeKey: "all",
+      mediaType: "all",
+      keyword: "",
+      field: "all",
+      era: "all",
+      tag: "all",
+      yearStart: null,
+      yearEnd: null,
+      sort: "default",
+      view: "list",
+      page: 1,
+      pageSize: 6,
+      rankTab: "download",
+      engineMode: "keyword",
+      activePreviewItem: null
+    };
+
+    const MEDIA_TYPES = [
+      { key: "all", label: "全部载体" },
+      { key: "doc", label: "文本 PDF" },
+      { key: "book", label: "电子书籍" },
+      { key: "video", label: "视频影像" },
+      { key: "audio", label: "音频口述" },
+      { key: "relic", label: "文物图录" }
+    ];
+
+    const ERA_ITEMS = [
+      { key: "all", label: "全部历史年代" },
+      { key: "1950s", label: "1950s 建院时期" },
+      { key: "1960-1999", label: "1960 — 1999" },
+      { key: "2000-2019", label: "2000 — 2019" },
+      { key: "2020+", label: "2020 — 至今" }
+    ];
+
+    const ATLAS_DESC = {
+      paper: "知网与高校学报收录的哈军工精神与人物学术研究论文",
+      journal: "人民政协报等主流报刊历年刊载的校史与名师专题文献",
+      book: "建院史略、陈赓大将传记及老校友回忆录数字化典籍",
+      video: "《藏品有话说》《博物馆里的思政课》等原创红色视频",
+      film: "央视及校史专题大型历史纪录片数字母带资源",
+      relic: "哈军工纪念馆定级珍贵文物、手迹批文高清图录",
+      story: "《两老办院》等红色故事汇配套有声朗读与文字实录",
+      archive: "1953年建院训词与开学典礼等校档案馆原始全宗影印件",
+      venue: "哈军工纪念馆展陈导览与校园红瓦黄墙历史建筑群志",
+      media: "新华社、光明日报等中央主流媒体深度专题报道合辑"
+    };
+
+    const badgeClassMap = {
+      paper: "badge--doc", journal: "badge--doc", archive: "badge--doc", media: "badge--doc",
+      book: "badge--book", relic: "badge--book", venue: "badge--book",
+      video: "badge--video", film: "badge--video",
+      story: "badge--audio"
+    };
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function highlightText(text, kw) {
+      if (!kw) return text;
+      return text.replace(new RegExp(`(${escapeRegExp(kw)})`, "gi"), "<mark>$1</mark>");
+    }
+
+    function matchEra(year, era) {
+      if (era === "all") return true;
+      if (era === "1950s") return year >= 1950 && year <= 1959;
+      if (era === "1960-1999") return year >= 1960 && year <= 1999;
+      if (era === "2000-2019") return year >= 2000 && year <= 2019;
+      if (era === "2020+") return year >= 2020;
+      return true;
+    }
+
+    function renderScopeTabs() {
+      const mount = document.getElementById("scopeTabs");
+      mount.innerHTML = CATEGORIES.slice(0, 8).map(c => `
+        <button type="button" class="scope-tab ${state.typeKey === c.key ? "is-active" : ""}" data-cat="${c.key}">
+          ${c.label} <span class="scope-tab__count">${c.total}</span>
+        </button>
+      `).join("");
+    }
+
+    function renderLeftFacets() {
+      const maxCat = Math.max(...CATEGORIES.slice(1).map(c => c.total));
+      document.getElementById("leftCatTree").innerHTML = CATEGORIES.map(c => {
+        const pct = c.key === "all" ? 100 : Math.max(12, Math.round((c.total / maxCat) * 100));
+        return `
+          <li>
+            <button type="button" class="facet-tree__btn ${state.typeKey === c.key ? "is-active" : ""}" data-left-cat="${c.key}" style="--bar-pct:${pct}%">
+              <span class="facet-tree__name"><span class="facet-tree__dot"></span>${c.label}</span>
+              <span class="facet-tree__count">${c.total}</span>
+            </button>
+          </li>`;
+      }).join("");
+
+      document.getElementById("leftMediaFilters").innerHTML = MEDIA_TYPES.map(m => `
+        <button type="button" class="facet-pill ${state.mediaType === m.key ? "is-active" : ""}" data-left-media="${m.key}">
+          ${m.label}
+        </button>
+      `).join("");
+
+      document.getElementById("leftEraFilters").innerHTML = ERA_ITEMS.map(er => {
+        const count = RESOURCES.filter(r => matchEra(r.year, er.key)).length;
+        return `
+          <li>
+            <button type="button" class="facet-tree__btn ${state.era === er.key ? "is-active" : ""}" data-left-era="${er.key}">
+              <span class="facet-tree__name"><span class="facet-tree__dot"></span>${er.label}</span>
+              <span class="facet-tree__count">${count}</span>
+            </button>
+          </li>`;
+      }).join("");
+    }
+
+    function renderAtlas() {
+      document.getElementById("atlasGrid").innerHTML = CATEGORIES.slice(1).map(c => `
+        <button type="button" class="atlas-card ${state.typeKey === c.key ? "is-active" : ""}" data-atlas-cat="${c.key}">
+          <div class="atlas-card__top">
+            <span class="atlas-card__name">${c.label}</span>
+            <span class="atlas-card__num">${c.total} 件</span>
+          </div>
+          <div class="atlas-card__desc">${ATLAS_DESC[c.key] || "哈军工红色基因库专题馆藏资源"}</div>
+        </button>
+      `).join("");
+    }
+
+    function renderTagFilters() {
+      const mount = document.getElementById("tagFilters");
+      mount.innerHTML = [
+        `<button type="button" class="facet-chip ${state.tag === "all" ? "is-active" : ""}" data-tag="all">全部标签</button>`,
+        ...TAG_GROUPS.map(t => `<button type="button" class="facet-chip ${state.tag === t.name ? "is-active" : ""}" data-tag="${t.name}">${t.name}</button>`)
+      ].join("");
+    }
+
+    function renderFeatured() {
+      const mount = document.getElementById("featuredGrid");
+      const items = RESOURCES.filter(r => r.recommended).slice(0, 4);
+      mount.innerHTML = items.map(item => `
+        <article class="featured-card" data-preview-id="${item.id}">
+          <div class="featured-card__media">
+            <img src="${item.cover}" alt="${item.title}" />
+            <span class="featured-card__stamp">馆藏精选 · ${item.typeLabel}</span>
+            <span class="featured-card__fmt">${item.ext} · ${item.duration || item.pages || item.size}</span>
+          </div>
+          <div class="featured-card__body">
+            <h3 class="featured-card__title">${item.title}</h3>
+            <div class="featured-card__meta">
+              <span>${item.dateText}</span>
+              <span class="mono">下载 ${item.downloads}</span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function getFilteredResources() {
+      const kw = state.keyword.trim().toLowerCase();
+      let list = RESOURCES.filter(item => {
+        if (state.typeKey !== "all" && item.typeKey !== state.typeKey) return false;
+        if (state.mediaType !== "all" && item.mediaType !== state.mediaType) return false;
+        if (!matchEra(item.year, state.era)) return false;
+        if (state.tag !== "all" && !item.tags.includes(state.tag)) return false;
+        if (state.yearStart && item.year < state.yearStart) return false;
+        if (state.yearEnd && item.year > state.yearEnd) return false;
+        if (kw) {
+          const inTitle = item.title.toLowerCase().includes(kw);
+          const inAuthor = item.author.toLowerCase().includes(kw);
+          const inSource = (item.source + " " + item.metaLine).toLowerCase().includes(kw);
+          const inTags = item.tags.some(t => t.toLowerCase().includes(kw));
+          const inSum = item.summary.toLowerCase().includes(kw);
+          if (state.field === "title" && !inTitle) return false;
+          if (state.field === "author" && !inAuthor) return false;
+          if (state.field === "source" && !inSource) return false;
+          if (state.field === "tags" && !inTags) return false;
+          if (state.field === "all" && !(inTitle || inAuthor || inSource || inTags || inSum)) return false;
+        }
+        return true;
+      });
+      if (state.sort === "downloads") list.sort((a, b) => b.downloads - a.downloads);
+      else if (state.sort === "year_desc") list.sort((a, b) => b.year - a.year);
+      else if (state.sort === "year_asc") list.sort((a, b) => a.year - b.year);
+      return list;
+    }
+
+    function renderActiveChips() {
+      const wrap = document.getElementById("activeFilterChips");
+      const chips = [];
+      if (state.keyword.trim()) chips.push({ label: `关键词：${state.keyword.trim()}`, key: "keyword" });
+      if (state.typeKey !== "all") {
+        const cat = CATEGORIES.find(c => c.key === state.typeKey);
+        if (cat) chips.push({ label: `分类：${cat.label}`, key: "typeKey" });
+      }
+      if (state.mediaType !== "all") {
+        const m = MEDIA_TYPES.find(x => x.key === state.mediaType);
+        if (m) chips.push({ label: `载体：${m.label}`, key: "mediaType" });
+      }
+      if (state.era !== "all") chips.push({ label: `年代：${state.era}`, key: "era" });
+      if (state.tag !== "all") chips.push({ label: `标签：${state.tag}`, key: "tag" });
+      if (state.yearStart || state.yearEnd) chips.push({ label: `年份：${state.yearStart || "不限"}—${state.yearEnd || "不限"}`, key: "year" });
+
+      wrap.innerHTML = chips.map(c => `
+        <span class="active-filter-tag">
+          ${c.label}
+          <button type="button" data-clear="${c.key}" title="移除">×</button>
+        </span>
+      `).join("");
+
+      wrap.querySelectorAll("button[data-clear]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.clear;
+          if (k === "keyword") { state.keyword = ""; document.getElementById("searchInput").value = ""; }
+          if (k === "typeKey") setCategory("all");
+          if (k === "mediaType") setMediaType("all");
+          if (k === "era") setEra("all");
+          if (k === "tag") setTag("all");
+          if (k === "year") {
+            state.yearStart = null; state.yearEnd = null;
+            document.getElementById("yearStart").value = "";
+            document.getElementById("yearEnd").value = "";
+          }
+          state.page = 1;
+          renderResults();
+        });
+      });
+    }
+
+    function renderPagination(totalItems, totalPages) {
+      const pagesWrap = document.getElementById("paginationPages");
+      if (totalItems === 0) {
+        pagesWrap.innerHTML = "";
+        return;
+      }
+      const pageButtons = Array.from({ length: totalPages }, (_, idx) => {
+        const p = idx + 1;
+        return `<button type="button" class="page-btn ${state.page === p ? "is-active" : ""}" data-page="${p}">${p}</button>`;
+      }).join("");
+
+      pagesWrap.innerHTML = `
+        <button type="button" class="page-btn" data-page="${state.page - 1}" ${state.page <= 1 ? "disabled" : ""}>上一页</button>
+        ${pageButtons}
+        <button type="button" class="page-btn" data-page="${state.page + 1}" ${state.page >= totalPages ? "disabled" : ""}>下一页</button>
+      `;
+    }
+
+    function renderResults() {
+      const list = getFilteredResources();
+      const mount = document.getElementById("resultsList");
+      const kw = state.keyword.trim();
+      const totalPages = Math.max(1, Math.ceil(list.length / state.pageSize));
+      if (state.page > totalPages) state.page = totalPages;
+
+      const startIdx = (state.page - 1) * state.pageSize;
+      const pageItems = list.slice(startIdx, startIdx + state.pageSize);
+
+      document.getElementById("resultCount").textContent = list.length;
+      document.getElementById("pageInfoText").textContent = list.length
+        ? `显示第 ${startIdx + 1}–${startIdx + pageItems.length} 条（共匹配 ${list.length} 条示范记录 · 真实目录收录 694 项）`
+        : "暂无匹配馆藏记录";
+      mount.classList.toggle("is-grid", state.view === "grid");
+      document.getElementById("clearSearchBtn").classList.toggle("is-visible", kw.length > 0);
+      renderActiveChips();
+      renderPagination(list.length, totalPages);
+
+      if (!list.length) {
+        mount.innerHTML = `
+          <div style="background:#fff;border:1px solid var(--border-subtle);padding:56px 24px;text-align:center;color:var(--ink-500);border-radius:var(--radius-sm);">
+            <div style="font-family:var(--font-serif);font-size:17px;color:var(--ink-900);margin-bottom:10px;">未检索到符合条件的红色资源</div>
+            <button type="button" class="btn btn--outline btn--sm" id="resetAllBtn">重置全部筛选条件</button>
+          </div>
+        `;
+        document.getElementById("resetAllBtn").addEventListener("click", resetAllFilters);
+        return;
+      }
+
+      mount.innerHTML = pageItems.map(item => `
+        <article class="res-item">
+          <div class="res-item__thumb" data-preview-id="${item.id}">
+            <img src="${item.cover}" alt="${item.title}" />
+            <span class="res-item__thumb-badge">${item.ext} · ${item.duration || item.pages || item.size}</span>
+          </div>
+          <div>
+            <div class="res-item__head">
+              <span class="badge ${badgeClassMap[item.typeKey] || "badge--doc"}">${item.typeLabel}</span>
+              <span class="res-item__code">${item.code}</span>
+              <span class="res-item__era">${item.dateText}</span>
+              <span style="font-size:12px;color:var(--ink-400);margin-left:auto;" class="mono">${item.size}</span>
+            </div>
+            <h3 class="res-item__title" data-preview-id="${item.id}">
+              ${highlightText(item.title, kw)}
+            </h3>
+            <p class="res-item__summary">
+              ${highlightText(item.summary, kw)}
+            </p>
+            <div class="res-item__footer">
+              <div class="res-tags">
+                ${item.tags.map(t => `<span class="res-tag" data-quick-tag="${t}">#${t}</span>`).join("")}
+              </div>
+              <div class="res-actions">
+                <span class="res-stat-text">浏览 ${item.views} · 下载 ${item.downloads}</span>
+                <button type="button" class="btn btn--outline btn--sm" data-preview-id="${item.id}">在线预览</button>
+                <button type="button" class="btn btn--primary btn--sm" data-download-id="${item.id}">带水印下载</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderRankList() {
+      const mount = document.getElementById("rankList");
+      if (state.rankTab === "download") {
+        const sorted = [...RESOURCES].sort((a, b) => b.downloads - a.downloads).slice(0, 6);
+        mount.innerHTML = sorted.map((item, idx) => `
+          <li class="rank-item" data-preview-id="${item.id}">
+            <span class="rank-num ${idx === 0 ? "is-top1" : idx === 1 ? "is-top2" : idx === 2 ? "is-top3" : ""}">${idx + 1}</span>
+            <span class="rank-title">${item.title}</span>
+            <span class="rank-metric">${item.downloads}次</span>
+          </li>
+        `).join("");
+      } else {
+        mount.innerHTML = HOT_SEARCHES.slice(0, 6).map((item, idx) => `
+          <li class="rank-item" data-hot-rank="${item.keyword}">
+            <span class="rank-num ${idx === 0 ? "is-top1" : idx === 1 ? "is-top2" : idx === 2 ? "is-top3" : ""}">${idx + 1}</span>
+            <span class="rank-title">${item.keyword}</span>
+            <span class="rank-metric">${item.count}</span>
+          </li>
+        `).join("");
+      }
+    }
+
+    function renderSideTags() {
+      document.getElementById("sideTagCloud").innerHTML = TAG_GROUPS.map(tg => `
+        <button type="button" class="tag-cloud__btn ${state.tag === tg.name ? "is-active" : ""}" data-side-tag="${tg.name}">
+          ${tg.name} <span>${tg.count}</span>
+        </button>
+      `).join("");
+    }
+
+    function openPreview(id) {
+      const item = RESOURCES.find(r => r.id === Number(id));
+      if (!item) return;
+      state.activePreviewItem = item;
+      document.getElementById("previewTitle").textContent = item.title;
+      document.getElementById("previewBadge").textContent = `${item.typeLabel} · ${item.ext}`;
+
+      const wmLayer = document.getElementById("previewWmLayer");
+      applyWatermark(wmLayer, [
+        `哈尔滨工程大学 · 哈军工红色基因库`,
+        `${CURRENT_USER.name} ${CURRENT_USER.uid} · ${CURRENT_USER.today}`
+      ], {
+        width: 300,
+        height: 175,
+        color: item.mediaType === "video" ? "rgba(255, 240, 210, 0.14)" : "rgba(127, 1, 0, 0.11)",
+        fontSize: 13
+      });
+
+      const contentMount = document.getElementById("previewContentMount");
+      const tbLeft = document.getElementById("previewToolbarLeft");
+      const tbRight = document.getElementById("previewToolbarRight");
+
+      if (item.mediaType === "video") {
+        tbLeft.textContent = `历史影像在线点播 · HTTP Range 分片流播放`;
+        tbRight.textContent = `1080P ｜ 时长 ${item.duration || "24:18"}`;
+        contentMount.innerHTML = `
+          <div class="video-stage">
+            <div class="video-frame">
+              <img src="${item.cover}" alt="${item.title}" />
+              <button type="button" class="video-play-btn" id="simVideoPlay"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
+            </div>
+            <div class="video-controls">
+              <div class="progress-track"><div class="progress-fill"></div></div>
+              <div style="display:flex;justify-content:space-between;"><span>08:14 / ${item.duration || "24:18"} · ${item.source}</span><span>倍速 1.0x</span></div>
+            </div>
+          </div>`;
+      } else if (item.mediaType === "audio") {
+        tbLeft.textContent = `红色之声有声播控台 · 配套同步文字实录`;
+        tbRight.textContent = `MP3 无损流 ｜ 时长 ${item.duration || "14:32"}`;
+        const bars = Array.from({ length: 40 }, (_, i) => `<span class="${i < 15 ? "is-played" : ""}" style="height:${Math.min(25 + Math.round(Math.abs(Math.sin(i * 0.55) * 65 + (i % 5) * 6)), 96)}%"></span>`).join("");
+        contentMount.innerHTML = `
+          <div class="audio-stage">
+            <div class="audio-hero">
+              <img src="${item.cover}" alt="${item.title}" />
+              <div class="audio-hero__ctrl">
+                <div style="font-family:var(--font-serif);font-size:16px;font-weight:700;">${item.title}</div>
+                <div class="waveform">${bars}</div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;"><button type="button" class="btn btn--gold btn--sm">播放 / 暂停</button><span class="mono">05:18 / ${item.duration || "14:32"}</span></div>
+              </div>
+            </div>
+            <div class="audio-transcript"><p style="margin:0;">${item.summary}</p></div>
+          </div>`;
+      } else {
+        tbLeft.textContent = `档案高清阅览器（PDF.js） · 禁止右键另存`;
+        tbRight.textContent = `缩放 100% ｜ ${item.pages || "第 1 页"}`;
+        contentMount.innerHTML = `
+          <div class="doc-sheet">
+            <div class="doc-sheet__red-head">
+              <h3>哈尔滨工程大学 · 哈军工红色基因库阅览件</h3>
+              <span>档号：${item.code} ｜ 分类：${item.typeLabel}</span>
+            </div>
+            <h4 style="margin:0 0 14px;font-size:17px;text-align:center;">${item.title}</h4>
+            <p style="text-indent:0;text-align:center;font-size:12.5px;color:#7a6c60;">${item.metaLine}</p>
+            <p>${item.summary}</p>
+            <div class="doc-sheet__seal">哈军工<br/>红色基因库<br/>阅览专章</div>
+          </div>`;
+      }
+
+      document.getElementById("previewMetaList").innerHTML = `
+        <div><dt>馆藏档号</dt><dd class="mono">${item.code}</dd></div>
+        <div><dt>资源分类</dt><dd>${item.typeLabel}（${item.ext} · ${item.size}）</dd></div>
+        <div><dt>作者 / 制作单位</dt><dd>${item.author}</dd></div>
+        <div><dt>馆藏来源</dt><dd>${item.source}</dd></div>
+        <div><dt>年代 / 发表时间</dt><dd class="mono">${item.dateText}</dd></div>
+        <div><dt>水印策略</dt><dd style="color:var(--crimson-800);">${item.watermarkPolicy}</dd></div>
+      `;
+      document.getElementById("previewModal").classList.add("is-open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closePreview() {
+      document.getElementById("previewModal").classList.remove("is-open");
+      document.body.style.overflow = "";
+    }
+
+    function triggerDownload(id) {
+      const item = RESOURCES.find(r => r.id === Number(id));
+      if (!item) return;
+      showToast(`正在生成带水印文件：${item.code}.${item.ext.toLowerCase()}`, `已嵌入「${CURRENT_USER.name} ${CURRENT_USER.uid} · ${CURRENT_USER.today}」溯源水印。`);
+    }
+
+    function setCategory(cat) {
+      state.typeKey = cat;
+      state.page = 1;
+      renderScopeTabs();
+      renderLeftFacets();
+      renderAtlas();
+      document.querySelectorAll("#mainNavLinks a[data-nav-cat]").forEach(a => a.classList.toggle("is-active", a.dataset.navCat === cat));
+    }
+
+    function setMediaType(media) {
+      state.mediaType = media;
+      state.page = 1;
+      renderLeftFacets();
+    }
+
+    function setEra(era) {
+      state.era = era;
+      state.page = 1;
+      document.querySelectorAll("#eraFilters .facet-chip").forEach(b => b.classList.toggle("is-active", b.dataset.era === era));
+      renderLeftFacets();
+    }
+
+    function setTag(tag) {
+      state.tag = tag;
+      state.page = 1;
+      renderTagFilters();
+      renderSideTags();
+    }
+
+    function resetAllFilters() {
+      state.keyword = ""; state.field = "all"; state.yearStart = null; state.yearEnd = null; state.page = 1;
+      document.getElementById("searchInput").value = "";
+      document.getElementById("searchField").value = "all";
+      document.getElementById("yearStart").value = "";
+      document.getElementById("yearEnd").value = "";
+      setCategory("all"); setMediaType("all"); setEra("all"); setTag("all"); renderResults();
+    }
+
+    document.getElementById("scopeTabs").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-cat]");
+      if (b) { setCategory(b.dataset.cat); renderResults(); }
+    });
+    document.getElementById("leftCatTree").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-left-cat]");
+      if (b) { setCategory(b.dataset.leftCat); renderResults(); }
+    });
+    document.getElementById("leftMediaFilters").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-left-media]");
+      if (b) { setMediaType(b.dataset.leftMedia); renderResults(); }
+    });
+    document.getElementById("leftEraFilters").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-left-era]");
+      if (b) { setEra(b.dataset.leftEra); renderResults(); }
+    });
+    document.getElementById("resetLeftFacetsBtn").addEventListener("click", resetAllFilters);
+    document.getElementById("atlasGrid").addEventListener("click", (e) => {
+      const card = e.target.closest("[data-atlas-cat]");
+      if (card) {
+        setCategory(card.dataset.atlasCat);
+        renderResults();
+        document.getElementById("resultsSection").scrollIntoView({ behavior: "smooth" });
+      }
+    });
+    document.getElementById("atlasResetBtn").addEventListener("click", () => {
+      resetAllFilters();
+      document.getElementById("resultsSection").scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("paginationPages").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-page]");
+      if (btn && !btn.disabled) {
+        state.page = Number(btn.dataset.page);
+        renderResults();
+        document.getElementById("resultsSection").scrollIntoView({ behavior: "smooth" });
+      }
+    });
+    document.getElementById("backToTopBtn").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    document.querySelectorAll("#mainNavLinks a[data-nav-cat]").forEach(a => {
+      a.addEventListener("click", () => { setCategory(a.dataset.navCat); renderResults(); });
+    });
+    document.getElementById("eraFilters").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-era]");
+      if (b) { setEra(b.dataset.era); renderResults(); }
+    });
+    document.getElementById("tagFilters").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-tag]");
+      if (b) { setTag(b.dataset.tag); renderResults(); }
+    });
+    document.querySelectorAll(".hot-keywords__chip").forEach(b => {
+      b.addEventListener("click", () => { state.keyword = b.dataset.hot; state.page = 1; document.getElementById("searchInput").value = state.keyword; renderResults(); });
+    });
+    document.getElementById("searchBtn").addEventListener("click", () => { state.keyword = document.getElementById("searchInput").value; state.field = document.getElementById("searchField").value; state.page = 1; renderResults(); });
+    document.getElementById("searchInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { state.keyword = e.target.value; state.field = document.getElementById("searchField").value; state.page = 1; renderResults(); } });
+    document.getElementById("clearSearchBtn").addEventListener("click", () => { state.keyword = ""; state.page = 1; document.getElementById("searchInput").value = ""; renderResults(); });
+    document.getElementById("yearStart").addEventListener("change", (e) => { state.yearStart = e.target.value ? Number(e.target.value) : null; state.page = 1; renderResults(); });
+    document.getElementById("yearEnd").addEventListener("change", (e) => { state.yearEnd = e.target.value ? Number(e.target.value) : null; state.page = 1; renderResults(); });
+    document.getElementById("sortSelect").addEventListener("change", (e) => { state.sort = e.target.value; state.page = 1; renderResults(); });
+    document.getElementById("viewListBtn").addEventListener("click", () => { state.view = "list"; document.getElementById("viewListBtn").classList.add("is-active"); document.getElementById("viewGridBtn").classList.remove("is-active"); renderResults(); });
+    document.getElementById("viewGridBtn").addEventListener("click", () => { state.view = "grid"; document.getElementById("viewGridBtn").classList.add("is-active"); document.getElementById("viewListBtn").classList.remove("is-active"); renderResults(); });
+    document.getElementById("filterToggleBtn").addEventListener("click", (e) => {
+      const collapsed = document.getElementById("facetPanel").classList.toggle("is-collapsed");
+      e.currentTarget.classList.toggle("is-open", !collapsed);
+      e.currentTarget.lastChild.textContent = collapsed ? " 专题标签筛选" : " 收起标签筛选";
+    });
+    document.querySelectorAll(".engine-switch button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.engineMode = btn.dataset.mode;
+        document.querySelectorAll(".engine-switch button").forEach(b => b.classList.toggle("is-active", b === btn));
+        document.getElementById("modeHintText").textContent = state.engineMode === "vector" ? "当前引擎：pgvector Top-K 语义向量混合重排" : "当前引擎：题名 / 作者 / 出处 / 标签精准匹配";
+      });
+    });
+    document.querySelectorAll(".side-tab").forEach(tab => {
+      tab.addEventListener("click", () => { state.rankTab = tab.dataset.rank; document.querySelectorAll(".side-tab").forEach(t => t.classList.toggle("is-active", t === tab)); renderRankList(); });
+    });
+
+    document.body.addEventListener("click", (e) => {
+      const prev = e.target.closest("[data-preview-id]");
+      if (prev) { openPreview(prev.dataset.previewId); return; }
+      const dl = e.target.closest("[data-download-id]");
+      if (dl) { triggerDownload(dl.dataset.downloadId); return; }
+      const qt = e.target.closest("[data-quick-tag], [data-side-tag]");
+      if (qt) { const tag = qt.dataset.quickTag || qt.dataset.sideTag; setTag(state.tag === tag ? "all" : tag); renderResults(); return; }
+      const hr = e.target.closest("[data-hot-rank]");
+      if (hr) { state.keyword = hr.dataset.hotRank; state.page = 1; document.getElementById("searchInput").value = state.keyword; renderResults(); }
+    });
+    document.getElementById("closePreviewBtn").addEventListener("click", closePreview);
+    document.getElementById("previewModal").addEventListener("click", (e) => { if (e.target.id === "previewModal") closePreview(); });
+    document.getElementById("modalDownloadBtn").addEventListener("click", () => { if (state.activePreviewItem) triggerDownload(state.activePreviewItem.id); });
+    document.getElementById("showAllRecBtn").addEventListener("click", () => { resetAllFilters(); document.getElementById("resultsSection").scrollIntoView({ behavior: "smooth" }); });
+
+    renderScopeTabs();
+    renderLeftFacets();
+    renderTagFilters();
+    renderFeatured();
+    renderResults();
+    renderRankList();
+    renderSideTags();
+    renderAtlas();
+  </script>
+</body>
+</html>

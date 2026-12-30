@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.hrbeu.redresources.mapper.SysLogMapper">
+
+    <select id="selectHotSearchKeywords" resultType="java.util.LinkedHashMap">
+        SELECT
+            TRIM(keyword) AS "keyword",
+            COUNT(*) AS "score"
+        FROM sys_log
+        WHERE action_type = 'SEARCH'
+          AND keyword IS NOT NULL
+          AND TRIM(keyword) &lt;&gt; ''
+        <if test="since != null">
+            AND create_time &gt;= #{since}
+        </if>
+        GROUP BY TRIM(keyword)
+        ORDER BY COUNT(*) DESC, MAX(create_time) DESC
+        LIMIT #{limit}
+    </select>
+
+    <select id="selectResourceRanking" resultType="java.util.LinkedHashMap">
+        SELECT
+            r.id AS "resourceId",
+            r.name AS "name",
+            r.resource_type AS "resourceType",
+            COUNT(l.id) AS "score"
+        FROM sys_log l
+        JOIN resource r ON r.id = l.resource_id
+        WHERE l.action_type = #{actionType}
+          AND r.is_deleted = 0
+          AND r.status = 1
+        <if test="since != null">
+            AND l.create_time &gt;= #{since}
+        </if>
+        GROUP BY r.id, r.name, r.resource_type
+        ORDER BY COUNT(l.id) DESC, r.view_count DESC
+        LIMIT #{limit}
+    </select>
+
+    <select id="selectDailyTrend" resultType="java.util.LinkedHashMap">
+        SELECT
+            TO_CHAR(create_time, 'YYYY-MM-DD') AS "date",
+            COUNT(*) FILTER (WHERE action_type = 'VIEW') AS "views",
+            COUNT(*) FILTER (WHERE action_type = 'DOWNLOAD') AS "downloads",
+            COUNT(*) FILTER (WHERE action_type = 'SEARCH') AS "searches"
+        FROM sys_log
+        WHERE create_time &gt;= #{since}
+        GROUP BY TO_CHAR(create_time, 'YYYY-MM-DD')
+        ORDER BY TO_CHAR(create_time, 'YYYY-MM-DD') ASC
+    </select>
+
+</mapper>

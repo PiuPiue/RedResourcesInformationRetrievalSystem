@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.hrbeu.redresources.mapper.ResourceMapper">
+
+    <resultMap id="ResourceResultMap" type="edu.hrbeu.redresources.entity.ResourceEntity">
+        <id column="id" property="id"/>
+        <result column="resource_code" property="resourceCode"/>
+        <result column="name" property="name"/>
+        <result column="description" property="description"/>
+        <result column="resource_time" property="resourceTime"/>
+        <result column="year_start" property="yearStart"/>
+        <result column="year_end" property="yearEnd"/>
+        <result column="resource_type" property="resourceType"/>
+        <result column="cover_url" property="coverUrl"/>
+        <result column="view_count" property="viewCount"/>
+        <result column="download_count" property="downloadCount"/>
+        <result column="is_recommended" property="isRecommended"/>
+        <result column="ext_info" property="extInfo"
+                typeHandler="edu.hrbeu.redresources.config.PgJsonbTypeHandler"/>
+        <result column="vector_status" property="vectorStatus"/>
+        <result column="status" property="status"/>
+        <result column="is_deleted" property="isDeleted"/>
+        <result column="create_by" property="createBy"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="searchPortalResources" resultMap="ResourceResultMap">
+        SELECT r.*
+        FROM resource r
+        WHERE r.is_deleted = 0
+          AND r.status = 1
+        <if test="resourceType != null and resourceType != ''">
+            AND r.resource_type = #{resourceType}
+        </if>
+        <if test="fileType != null and fileType != ''">
+            AND EXISTS (
+                SELECT 1 FROM resource_file rf
+                WHERE rf.resource_id = r.id
+                  AND rf.file_type = #{fileType}
+            )
+        </if>
+        <if test="tagIds != null and tagIds.size() > 0">
+            AND EXISTS (
+                SELECT 1 FROM resource_tag rt
+                WHERE rt.resource_id = r.id
+                  AND rt.tag_id IN
+                <foreach collection="tagIds" item="tid" open="(" separator="," close=")">
+                    #{tid}
+                </foreach>
+            )
+        </if>
+        <if test="yearStart != null">
+            AND COALESCE(r.year_end, r.year_start) &gt;= #{yearStart}
+        </if>
+        <if test="yearEnd != null">
+            AND COALESCE(r.year_start, r.year_end) &lt;= #{yearEnd}
+        </if>
+        <if test="keyword != null and keyword != ''">
+            AND (
+                r.name ILIKE CONCAT('%', #{keyword}, '%')
+                OR r.description ILIKE CONCAT('%', #{keyword}, '%')
+                OR r.resource_code ILIKE CONCAT('%', #{keyword}, '%')
+                OR r.ext_info::text ILIKE CONCAT('%', #{keyword}, '%')
+                OR EXISTS (
+                    SELECT 1 FROM resource_tag rt
+                    JOIN tag t ON t.id = rt.tag_id
+                    WHERE rt.resource_id = r.id
+                      AND t.name ILIKE CONCAT('%', #{keyword}, '%')
+                )
+            )
+        </if>
+        <choose>
+            <when test="sort == 'TIME_DESC'">
+                ORDER BY r.year_end DESC NULLS LAST, r.year_start DESC NULLS LAST, r.create_time DESC
+            </when>
+            <when test="sort == 'TIME_ASC'">
+                ORDER BY r.year_start ASC NULLS LAST, r.year_end ASC NULLS LAST, r.create_time DESC
+            </when>
+            <when test="sort == 'VIEW_DESC'">
+                ORDER BY r.view_count DESC, r.create_time DESC
+            </when>
+            <when test="sort == 'DOWNLOAD_DESC'">
+                ORDER BY r.download_count DESC, r.create_time DESC
+            </when>
+            <when test="sort == 'LATEST'">
+                ORDER BY r.create_time DESC, r.id DESC
+            </when>
+            <otherwise>
+                ORDER BY
+                <if test="keyword != null and keyword != ''">
+                    CASE WHEN r.name ILIKE CONCAT('%', #{keyword}, '%') THEN 0 ELSE 1 END ASC,
+                </if>
+                r.is_recommended DESC, r.view_count DESC, r.create_time DESC
+            </otherwise>
+        </choose>
+    </select>
+
+    <select id="searchAdminResources" resultMap="ResourceResultMap">
+        SELECT r.*
+        FROM resource r
+        WHERE r.is_deleted = 0
+        <if test="resourceType != null and resourceType != ''">
+            AND r.resource_type = #{resourceType}
+        </if>
+        <if test="status != null">
+            AND r.status = #{status}
+        </if>
+        <if test="isRecommended != null">
+            AND r.is_recommended = #{isRecommended}
+        </if>
+        <if test="tagId != null">
+            AND EXISTS (
+                SELECT 1 FROM resource_tag rt
+                WHERE rt.resource_id = r.id
+                  AND rt.tag_id = #{tagId}
+            )
+        </if>
+        <if test="keyword != null and keyword != ''">
+            AND (
+                r.name ILIKE CONCAT('%', #{keyword}, '%')
+                OR r.resource_code ILIKE CONCAT('%', #{keyword}, '%')
+                OR r.description ILIKE CONCAT('%', #{keyword}, '%')
+                OR r.ext_info::text ILIKE CONCAT('%', #{keyword}, '%')
+            )
+        </if>
+        ORDER BY r.update_time DESC, r.id DESC
+    </select>
+
+    <select id="countByCategory" resultType="java.util.LinkedHashMap">
+        SELECT r.resource_type AS "resourceType", COUNT(*) AS "count"
+        FROM resource r
+        WHERE r.is_deleted = 0
+        <if test="publishedOnly">
+            AND r.status = 1
+        </if>
+        GROUP BY r.resource_type
+    </select>
+
+    <select id="selectRelatedResources" resultMap="ResourceResultMap">
+        SELECT r.*
+        FROM resource r
+        WHERE r.is_deleted = 0
+          AND r.status = 1
+          AND r.id &lt;&gt; #{excludeId}
+        <choose>
+            <when test="tagIds != null and tagIds.size() > 0">
+                ORDER BY
+                    (SELECT COUNT(*) FROM resource_tag rt
+                     WHERE rt.resource_id = r.id
+                       AND rt.tag_id IN
+                     <foreach collection="tagIds" item="tid" open="(" separator="," close=")">
+                         #{tid}
+                     </foreach>) DESC,
+                    CASE WHEN r.resource_type = #{resourceType} THEN 0 ELSE 1 END ASC,
+                    r.view_count DESC
+            </when>
+            <otherwise>
+                ORDER BY
+                    CASE WHEN r.resource_type = #{resourceType} THEN 0 ELSE 1 END ASC,
+                    r.view_count DESC
+            </otherwise>
+        </choose>
+        LIMIT #{limit}
+    </select>
+
+</mapper>

@@ -1,0 +1,81 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: red-resources-backend
+  profiles:
+    active: dev
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 500MB
+      max-request-size: 500MB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+  ai:
+    openai:
+      # 默认占位，后续 P2 向量化/对话由后台 ai_model_config 表动态加载
+      api-key: ${SPRING_AI_OPENAI_API_KEY:sk-placeholder-not-configured}
+      chat:
+        enabled: false
+      embedding:
+        enabled: false
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: edu.hrbeu.redresources.entity
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: assign_id
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+sa-token:
+  token-name: Authorization
+  token-prefix: Bearer
+  timeout: 86400
+  active-timeout: -1
+  is-concurrent: true
+  is-share: false
+  token-style: uuid
+  is-log: false
+  is-read-cookie: false
+  is-read-body: false
+  is-read-header: true
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+
+app:
+  crypto:
+    # AES-256 密钥种子（生产环境务必通过环境变量覆盖）
+    secret: ${APP_CRYPTO_SECRET:HRBEU-RedResources-2026-SecretKey!}
+  minio:
+    endpoint: http://localhost:9000
+    public-endpoint: http://localhost:9000
+    access-key: admin
+    secret-key: password123
+    bucket: red-resources
+    presign-expire-seconds: 600
+  init-admin:
+    enabled: true
+    number: admin
+    name: 系统管理员
+    password: ${APP_INIT_ADMIN_PASSWORD:Admin@123}

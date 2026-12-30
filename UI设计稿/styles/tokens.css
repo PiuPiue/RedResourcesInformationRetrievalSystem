@@ -1,0 +1,359 @@
+/* ==========================================================================
+   哈尔滨工程大学 · 红色资源检索系统
+   设计规范与视觉变量（与党委宣传部 dwxcb.hrbeu.edu.cn 视觉体系协和）
+   ========================================================================== */
+
+:root {
+  /* 品牌主色：承袭哈工程党委宣传部深朱红与哈军工红色基因 */
+  --crimson-950: #420404;
+  --crimson-900: #5c0202;
+  --crimson-800: #7f0100;
+  --crimson-700: #991315;
+  --crimson-600: #b81c22;
+  --crimson-100: #f5e6e6;
+  --crimson-50:  #faf4f4;
+
+  /* 辅助强调色：鎏金/典籍琥珀金（呼应宣传部顶部按钮与历史编号） */
+  --gold-700: #8f600f;
+  --gold-600: #b07a17;
+  --gold-500: #c58a1c;
+  --gold-200: #e5d5b5;
+  --gold-100: #f4ecdc;
+  --gold-50:  #faf6ee;
+
+  /* 中性色与馆藏宣纸底色 */
+  --paper-bg:      #f6f4ef;
+  --surface-0:     #ffffff;
+  --surface-1:     #f2efe9;
+  --surface-2:     #eae6de;
+  --ink-900:       #1f1c1a;
+  --ink-700:       #433e3a;
+  --ink-500:       #6e6862;
+  --ink-400:       #948d86;
+  --border-strong: #d4cdc2;
+  --border-subtle: #e6e0d6;
+
+  /* 语义状态色（低饱和度典雅调，避免刺眼荧光感） */
+  --status-ok-bg:   #eef6f0;
+  --status-ok-fg:   #23633b;
+  --status-warn-bg: #fbf4e4;
+  --status-warn-fg: #94620e;
+  --status-err-bg:  #fbeeee;
+  --status-err-fg:  #a31f24;
+  --status-info-bg: #eef2f7;
+  --status-info-fg: #264d73;
+
+  /* 字体体系 */
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-sans:  "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:  "JetBrains Mono", "Cascadia Mono", Consolas, "Courier New", monospace;
+
+  /* 版式与圆角（现代桌面端 1440/1920 流体安全边距 + 8pt 间距体系） */
+  --container-max: 1480px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* 轻质感投影 */
+  --shadow-xs: 0 1px 2px rgba(31, 28, 26, 0.04);
+  --shadow-sm: 0 2px 8px rgba(31, 28, 26, 0.06);
+  --shadow-md: 0 8px 24px rgba(31, 28, 26, 0.10);
+  --shadow-lg: 0 18px 48px rgba(24, 18, 16, 0.22);
+
+  /* 动效 */
+  --ease-std: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink-900);
+  background-color: var(--paper-bg);
+  line-height: 1.65;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.18s var(--ease-std), background-color 0.18s var(--ease-std), border-color 0.18s var(--ease-std);
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-left: clamp(20px, 4vw, 56px);
+  padding-right: clamp(20px, 4vw, 56px);
+}
+
+/* ==========================================================================
+   通用排版与栏目标题（呼应 dwxcb.hrbeu.edu.cn 深红短下划线+细灰横线规范）
+   ========================================================================== */
+.serif {
+  font-family: var(--font-serif);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-strong);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  position: relative;
+}
+
+.section-head__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink-900);
+  letter-spacing: 0.04em;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-head__title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -11px;
+  width: 100%;
+  min-width: 72px;
+  height: 3px;
+  background-color: var(--crimson-800);
+}
+
+.section-head__sub {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-500);
+  letter-spacing: 0;
+}
+
+.section-head__more {
+  font-size: 12px;
+  color: var(--ink-500);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.section-head__more:hover {
+  color: var(--crimson-800);
+}
+
+/* ==========================================================================
+   通用按钮系统
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  transition: all 0.18s var(--ease-std);
+  white-space: nowrap;
+}
+
+.btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.btn--primary {
+  background-color: var(--crimson-800);
+  color: #ffffff;
+  border-color: var(--crimson-800);
+}
+
+.btn--primary:hover {
+  background-color: var(--crimson-700);
+  border-color: var(--crimson-700);
+}
+
+.btn--gold {
+  background-color: var(--gold-500);
+  color: #ffffff;
+  border-color: var(--gold-500);
+}
+
+.btn--gold:hover {
+  background-color: var(--gold-600);
+  border-color: var(--gold-600);
+}
+
+.btn--outline {
+  background-color: var(--surface-0);
+  color: var(--ink-700);
+  border-color: var(--border-strong);
+}
+
+.btn--outline:hover {
+  color: var(--crimson-800);
+  border-color: var(--crimson-800);
+  background-color: var(--crimson-50);
+}
+
+.btn--ghost {
+  background-color: transparent;
+  color: var(--ink-700);
+}
+
+.btn--ghost:hover {
+  background-color: var(--surface-1);
+  color: var(--crimson-800);
+}
+
+.btn--sm {
+  height: 30px;
+  padding: 0 11px;
+  font-size: 12px;
+}
+
+.btn--lg {
+  height: 44px;
+  padding: 0 24px;
+  font-size: 15px;
+}
+
+/* ==========================================================================
+   格式徽标与状态标签
+   ========================================================================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  border: 1px solid transparent;
+}
+
+.badge--doc   { background: #f8ecec; color: #8c1a1c; border-color: #e6caca; }
+.badge--book  { background: #f6f0e2; color: #855a10; border-color: #e3d2ae; }
+.badge--video { background: #edf2f7; color: #244a70; border-color: #cbd8e6; }
+.badge--audio { background: #eef4f0; color: #265c42; border-color: #c8ded2; }
+
+.badge--ok    { background: var(--status-ok-bg);   color: var(--status-ok-fg); }
+.badge--warn  { background: var(--status-warn-bg); color: var(--status-warn-fg); }
+.badge--err   { background: var(--status-err-bg);  color: var(--status-err-fg); }
+.badge--info  { background: var(--status-info-bg); color: var(--status-info-fg); }
+
+/* ==========================================================================
+   Toast 轻提示
+   ========================================================================== */
+.toast-stack {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  min-width: 280px;
+  max-width: 400px;
+  background: #231d1b;
+  color: #f7f4ef;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--gold-500);
+  box-shadow: var(--shadow-md);
+  font-size: 13px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  animation: toastIn 0.24s var(--ease-std);
+}
+
+.toast__sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: #bfb6ad;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   全局防截屏淡水印层（不影响点击与文本选择）
+   ========================================================================== */
+.watermark-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  opacity: 1;
+  background-repeat: repeat;
+}
+
+/* ==========================================================================
+   滚动条细节
+   ========================================================================== */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ccc4b8;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a89f92;
+}

@@ -1,0 +1,2275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>后台资源管理系统 · 哈尔滨工程大学红色资源检索系统</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      background-color: var(--paper-bg);
+      color: var(--ink-900);
+    }
+
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 238px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* ========================================================================
+       左侧深檀墨导航栏（庄重耐看，与品牌深红+鎏金完美衔接）
+       ======================================================================== */
+    .admin-sidebar {
+      background-color: #211414;
+      color: #e4dcd4;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid #352120;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .sidebar-brand {
+      height: 62px;
+      padding: 0 18px;
+      background: var(--crimson-800);
+      border-bottom: 2px solid var(--gold-500);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .sidebar-brand__title {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.05em;
+      line-height: 1.25;
+    }
+
+    .sidebar-brand__sub {
+      font-size: 11px;
+      color: rgba(246, 228, 188, 0.85);
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 16px 0;
+      overflow-y: auto;
+    }
+
+    .nav-group-label {
+      padding: 10px 20px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: #8f827a;
+      text-transform: uppercase;
+    }
+
+    .side-nav-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #d6ccc3;
+      height: 42px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      position: relative;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .side-nav-btn svg {
+      width: 16px;
+      height: 16px;
+      opacity: 0.82;
+      flex-shrink: 0;
+    }
+
+    .side-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+    }
+
+    .side-nav-btn.is-active {
+      background: rgba(127, 1, 0, 0.42);
+      color: #ffffff;
+    }
+
+    .side-nav-btn.is-active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--gold-500);
+    }
+
+    .side-nav-badge {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: var(--radius-xs);
+      background: rgba(197, 138, 28, 0.22);
+      color: #f0cf86;
+    }
+
+    .sidebar-storage {
+      padding: 14px 18px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: #1a0f0f;
+      font-size: 12px;
+    }
+
+    .storage-bar {
+      height: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 3px;
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+
+    .storage-bar__fill {
+      width: 38%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-500), #e5c377);
+    }
+
+    /* ========================================================================
+       右侧主工作区
+       ======================================================================== */
+    .admin-main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .admin-topbar {
+      height: 62px;
+      padding: 0 28px;
+      background: var(--surface-0);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-500);
+    }
+
+    .breadcrumb strong {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--ink-900);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 6px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+    }
+
+    .admin-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-xs);
+      background: var(--crimson-800);
+      color: #f6e4bc;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .admin-content {
+      padding: 24px 28px 40px;
+      flex: 1;
+    }
+
+    /* 视图切换 */
+    .admin-view {
+      display: none;
+    }
+
+    .admin-view.is-active {
+      display: block;
+    }
+
+    /* ========================================================================
+       顶部 3D 立体画意指标展台（实景馆藏底图 + 3D 等距立体雕塑 + 交互倾角）
+       ======================================================================== */
+    .metrics-stage {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+      perspective: 1200px;
+    }
+
+    .kpi-3d-card {
+      --mx: 50%;
+      --my: 50%;
+      --rx: 0deg;
+      --ry: 0deg;
+      position: relative;
+      min-height: 172px;
+      padding: 18px 20px 16px;
+      border-radius: 16px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      overflow: hidden;
+      isolation: isolate;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx)) rotateY(var(--ry)) translateY(0);
+      transition: transform 0.28s var(--ease-std), box-shadow 0.28s var(--ease-std);
+      will-change: transform;
+      cursor: default;
+    }
+
+    /* 3D 物理厚度底边与内高光 */
+    .kpi-3d-card--crimson {
+      background:
+        radial-gradient(circle at 86% 42%, rgba(246, 198, 118, 0.26) 0%, transparent 52%),
+        linear-gradient(135deg, #94171a 0%, #6d0b0e 54%, #460507 100%);
+      border: 1px solid rgba(246, 214, 152, 0.32);
+      box-shadow:
+        0 4px 0 #3a0405,
+        0 14px 28px -8px rgba(92, 6, 8, 0.42),
+        inset 0 1px 0 rgba(255, 236, 200, 0.38);
+    }
+
+    .kpi-3d-card--gold {
+      background:
+        radial-gradient(circle at 86% 42%, rgba(255, 236, 178, 0.28) 0%, transparent 52%),
+        linear-gradient(135deg, #be8122 0%, #925b0f 54%, #643a05 100%);
+      border: 1px solid rgba(255, 233, 182, 0.36);
+      box-shadow:
+        0 4px 0 #4f2d04,
+        0 14px 28px -8px rgba(132, 82, 12, 0.38),
+        inset 0 1px 0 rgba(255, 245, 214, 0.42);
+    }
+
+    .kpi-3d-card--navy {
+      background:
+        radial-gradient(circle at 86% 42%, rgba(126, 194, 255, 0.26) 0%, transparent 52%),
+        linear-gradient(135deg, #275885 0%, #193b5e 54%, #0f243b 100%);
+      border: 1px solid rgba(173, 214, 255, 0.30);
+      box-shadow:
+        0 4px 0 #091829,
+        0 14px 28px -8px rgba(18, 46, 77, 0.40),
+        inset 0 1px 0 rgba(208, 232, 255, 0.34);
+    }
+
+    .kpi-3d-card--jade {
+      background:
+        radial-gradient(circle at 86% 42%, rgba(142, 232, 186, 0.25) 0%, transparent 52%),
+        linear-gradient(135deg, #246c4e 0%, #184e38 54%, #0e3324 100%);
+      border: 1px solid rgba(170, 235, 202, 0.30);
+      box-shadow:
+        0 4px 0 #092318,
+        0 14px 28px -8px rgba(18, 66, 46, 0.38),
+        inset 0 1px 0 rgba(208, 247, 226, 0.34);
+    }
+
+    .kpi-3d-card:hover {
+      transform: rotateX(var(--rx)) rotateY(var(--ry)) translateY(-5px);
+    }
+
+    .kpi-3d-card--crimson:hover {
+      box-shadow:
+        0 7px 0 #3a0405,
+        0 22px 38px -8px rgba(102, 8, 10, 0.52),
+        inset 0 1px 0 rgba(255, 236, 200, 0.52);
+    }
+
+    .kpi-3d-card--gold:hover {
+      box-shadow:
+        0 7px 0 #4f2d04,
+        0 22px 38px -8px rgba(145, 92, 14, 0.48),
+        inset 0 1px 0 rgba(255, 245, 214, 0.56);
+    }
+
+    .kpi-3d-card--navy:hover {
+      box-shadow:
+        0 7px 0 #091829,
+        0 22px 38px -8px rgba(20, 52, 88, 0.50),
+        inset 0 1px 0 rgba(208, 232, 255, 0.48);
+    }
+
+    .kpi-3d-card--jade:hover {
+      box-shadow:
+        0 7px 0 #092318,
+        0 22px 38px -8px rgba(20, 76, 52, 0.48),
+        inset 0 1px 0 rgba(208, 247, 226, 0.48);
+    }
+
+    /* 实景馆藏图片氛围融合层 */
+    .kpi-3d-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-size: cover;
+      background-position: right center;
+      opacity: 0.24;
+      mix-blend-mode: luminosity;
+      -webkit-mask-image: linear-gradient(108deg, transparent 10%, rgba(0, 0, 0, 0.42) 48%, rgba(0, 0, 0, 0.95) 100%);
+      mask-image: linear-gradient(108deg, transparent 10%, rgba(0, 0, 0, 0.42) 48%, rgba(0, 0, 0, 0.95) 100%);
+      transition: transform 0.6s var(--ease-std), opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .kpi-3d-card:hover .kpi-3d-bg {
+      transform: scale(1.07);
+      opacity: 0.32;
+    }
+
+    .kpi-3d-bg--arch {
+      background-image: url("assets/hero-banner.jpg");
+      background-position: center 42%;
+    }
+
+    .kpi-3d-bg--doc {
+      background-image: url("assets/cover-doc.jpg");
+      background-position: right center;
+      opacity: 0.22;
+    }
+
+    .kpi-3d-bg--crest {
+      background-image:
+        radial-gradient(rgba(195, 226, 255, 0.16) 1px, transparent 1px),
+        url("assets/heu-crest-white.png");
+      background-size: 16px 16px, 168px 168px;
+      background-position: 0 0, calc(100% + 26px) 52%;
+      background-repeat: repeat, no-repeat;
+      mix-blend-mode: screen;
+      opacity: 0.14;
+      -webkit-mask-image: linear-gradient(110deg, transparent 8%, rgba(0, 0, 0, 0.7) 55%, #000 100%);
+      mask-image: linear-gradient(110deg, transparent 8%, rgba(0, 0, 0, 0.7) 55%, #000 100%);
+    }
+
+    .kpi-3d-bg--book {
+      background-image:
+        repeating-linear-gradient(
+          -24deg,
+          rgba(255, 255, 255, 0.045) 0px,
+          rgba(255, 255, 255, 0.045) 1px,
+          transparent 1px,
+          transparent 14px
+        ),
+        url("assets/cover-book.jpg");
+      background-size: auto, 130% auto;
+      background-position: 0 0, 125% 42%;
+      opacity: 0.22;
+    }
+
+    /* 细腻装饰网格与光标高光扫掠 */
+    .kpi-3d-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(240px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.18), transparent 62%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .kpi-3d-card:hover::before {
+      opacity: 1;
+    }
+
+    .kpi-3d-card::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -70%;
+      width: 48%;
+      height: 180%;
+      z-index: 2;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.18) 50%, transparent 100%);
+      transform: skewX(-22deg);
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .kpi-3d-card:hover::after {
+      opacity: 1;
+      animation: kpiSheen 0.85s var(--ease-std) forwards;
+    }
+
+    @keyframes kpiSheen {
+      from { left: -70%; }
+      to   { left: 130%; }
+    }
+
+    /* 顶部标题行 */
+    .kpi-3d-head {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-3d-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: rgba(255, 248, 238, 0.88);
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f6d58e;
+      box-shadow: 0 0 0 0 rgba(246, 213, 142, 0.65);
+      animation: metricPulse 2.4s infinite;
+      flex-shrink: 0;
+    }
+
+    .live-dot--gold  { background: #ffe4a0; box-shadow: 0 0 0 0 rgba(255, 228, 160, 0.65); }
+    .live-dot--navy  { background: #8ed4ff; box-shadow: 0 0 0 0 rgba(142, 212, 255, 0.65); }
+    .live-dot--green { background: #8bf0bd; box-shadow: 0 0 0 0 rgba(139, 240, 189, 0.65); }
+
+    @keyframes metricPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(255, 240, 200, 0.55); }
+      70%  { box-shadow: 0 0 0 7px rgba(255, 240, 200, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 240, 200, 0); }
+    }
+
+    .kpi-3d-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #fff8ea;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      white-space: nowrap;
+    }
+
+    /* 中部：左大数字 + 右悬浮 3D 等距雕塑 */
+    .kpi-3d-body {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-height: 76px;
+    }
+
+    .kpi-3d-metric {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .kpi-3d-val-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .kpi-3d-val {
+      font-family: var(--font-mono);
+      font-size: clamp(27px, 2.25vw, 35px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: #ffffff;
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.28), 0 1px 0 rgba(255, 244, 218, 0.3);
+    }
+
+    .kpi-3d-card--crimson .kpi-3d-val {
+      background: linear-gradient(180deg, #ffffff 15%, #fae3b2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 10px rgba(38, 2, 3, 0.45));
+    }
+
+    .kpi-3d-unit {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255, 244, 224, 0.8);
+      white-space: nowrap;
+    }
+
+    /* 3D 悬浮雕塑容器 */
+    .kpi-3d-art {
+      position: relative;
+      width: clamp(94px, 7.4vw, 120px);
+      height: clamp(88px, 6.9vw, 112px);
+      flex-shrink: 0;
+      margin-right: -6px;
+      transform: translateZ(24px);
+      transition: transform 0.38s var(--ease-std), filter 0.38s var(--ease-std);
+      filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.32));
+      pointer-events: none;
+    }
+
+    .kpi-3d-art svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .kpi-3d-card:hover .kpi-3d-art {
+      transform: translateZ(36px) translateY(-4px) scale(1.06);
+      filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.40));
+    }
+
+    .kpi-float-slow {
+      animation: kpiFloat 4.2s ease-in-out infinite;
+    }
+
+    .kpi-float-fast {
+      animation: kpiFloat 3.1s ease-in-out 0.6s infinite;
+    }
+
+    @keyframes kpiFloat {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-4.5px); }
+    }
+
+    .kpi-sparkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: kpiTwinkle 2.6s ease-in-out infinite;
+    }
+
+    @keyframes kpiTwinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.82); }
+      50%      { opacity: 1; transform: scale(1.16); }
+    }
+
+    /* 底部数据条与摘要说明 */
+    .kpi-3d-foot {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-top: 2px;
+    }
+
+    .kpi-3d-divider {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.06) 100%);
+    }
+
+    .kpi-3d-sub {
+      font-size: 11.5px;
+      color: rgba(255, 248, 238, 0.82);
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* 本月周度跃升光带 */
+    .week-meter {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      height: 7px;
+      padding: 1px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.24);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.32), 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .week-meter span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffe7a8, #ffd06b);
+      opacity: 0.45;
+      transform-origin: left center;
+      animation: segGrow 0.85s var(--ease-std) both;
+    }
+
+    .week-meter span.is-hot {
+      opacity: 1;
+      background: linear-gradient(90deg, #fff4d1, #ff9966);
+      box-shadow: 0 0 8px rgba(255, 235, 175, 0.65);
+    }
+
+    /* 3D 浮雕多段占比条 */
+    .seg-bar {
+      display: flex;
+      height: 7px;
+      padding: 1px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.28);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.16);
+      gap: 2px;
+    }
+
+    .seg-bar span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      transform-origin: left center;
+      animation: segGrow 0.9s var(--ease-std) both;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    }
+
+    @keyframes segGrow {
+      from { transform: scaleX(0); opacity: 0.2; }
+      to   { transform: scaleX(1); opacity: 1; }
+    }
+
+    /* 3D 发光进度条（pgvector 索引率） */
+    .glow-meter {
+      height: 7px;
+      padding: 1px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.15);
+      overflow: hidden;
+    }
+
+    .glow-meter__fill {
+      height: 100%;
+      width: 94.2%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6dc4ff 0%, #f6d186 70%, #fff1c7 100%);
+      box-shadow: 0 0 10px rgba(246, 209, 134, 0.55);
+      transform-origin: left center;
+      animation: segGrow 1.1s var(--ease-std) 0.12s both;
+    }
+
+    /* 鎏金跃升微胶囊条（本月新增） */
+    .growth-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .growth-mini-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 238, 198, 0.26);
+      color: #fff5df;
+      white-space: nowrap;
+    }
+
+    /* 流光折线微图（带水印下载） */
+    .spark-line {
+      width: 100%;
+      height: 22px;
+      display: block;
+      overflow: visible;
+    }
+
+    .spark-line path.line {
+      fill: none;
+      stroke: #9bf5c6;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      filter: drop-shadow(0 0 5px rgba(155, 245, 198, 0.55));
+      animation: lineDraw 1.25s var(--ease-std) 0.2s forwards;
+    }
+
+    .spark-line path.area {
+      fill: url(#dlAreaGrad);
+      opacity: 0;
+      animation: fadeArea 0.8s ease 0.65s forwards;
+    }
+
+    @keyframes lineDraw {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes fadeArea {
+      to { opacity: 1; }
+    }
+
+    /* 卡片容器与表格 */
+    .panel-card {
+      background: var(--surface-0);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xs);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+    }
+
+    .panel-card__head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #fdfcfa;
+    }
+
+    .panel-card__title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-bar {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface-0);
+    }
+
+    .filter-bar__group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-input,
+    .ctrl-select {
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xs);
+      background: #ffffff;
+      color: var(--ink-900);
+      font-size: 12px;
+      outline: none;
+    }
+
+    .ctrl-input:focus,
+    .ctrl-select:focus {
+      border-color: var(--crimson-800);
+    }
+
+    .ctrl-input {
+      width: 240px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .data-table th {
+      text-align: left;
+      padding: 11px 12px;
+      background: var(--surface-1);
+      color: var(--ink-700);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+      color: var(--ink-900);
+    }
+
+    .data-table .badge {
+      white-space: nowrap;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    .data-table tbody tr:hover {
+      background: #faf8f4;
+    }
+
+    .cell-resource {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 240px;
+      max-width: 340px;
+    }
+
+    .cell-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      min-width: 112px;
+    }
+
+    .cell-thumb {
+      width: 52px;
+      height: 38px;
+      border-radius: var(--radius-xs);
+      object-fit: cover;
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .cell-title {
+      font-weight: 600;
+      color: var(--ink-900);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .cell-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-500);
+      margin-top: 2px;
+    }
+
+    .op-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .op-link {
+      border: none;
+      background: none;
+      padding: 0;
+      font-size: 12px;
+      color: var(--ink-700);
+    }
+
+    .op-link:hover {
+      color: var(--crimson-800);
+      text-decoration: underline;
+    }
+
+    .op-link--danger:hover {
+      color: #a31f24;
+    }
+
+    /* 开关控件 */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 36px;
+      height: 20px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch__slider {
+      position: absolute;
+      inset: 0;
+      background: #ccc4b8;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .switch__slider::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.18s ease;
+    }
+
+    .switch input:checked + .switch__slider {
+      background: var(--crimson-800);
+    }
+
+    .switch input:checked + .switch__slider::before {
+      transform: translateX(16px);
+    }
+
+    /* ========================================================================
+       新增/上传资源抽屉弹窗（完整贴合 MinIO + 元数据 + 异步解析设计）
+       ======================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(20, 15, 14, 0.56);
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.is-open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 560px;
+      height: 100%;
+      background: var(--surface-0);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      border-left: 2px solid var(--crimson-800);
+    }
+
+    .drawer__head {
+      height: 58px;
+      padding: 0 22px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fcfaf6;
+    }
+
+    .drawer__title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .drawer__body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 22px;
+    }
+
+    .drawer__foot {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border-subtle);
+      background: #fcfaf6;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .upload-dropzone {
+      border: 1.5px dashed var(--border-strong);
+      background: var(--paper-bg);
+      border-radius: var(--radius-sm);
+      padding: 22px 18px;
+      text-align: center;
+      margin-bottom: 18px;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .upload-dropzone:hover {
+      border-color: var(--crimson-800);
+      background: var(--crimson-50);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-item {
+      margin-bottom: 14px;
+    }
+
+    .form-item label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-700);
+      margin-bottom: 6px;
+    }
+
+    .form-item input[type="text"],
+    .form-item input[type="number"],
+    .form-item select,
+    .form-item textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xs);
+      font-size: 13px;
+      color: var(--ink-900);
+      background: #ffffff;
+      outline: none;
+    }
+
+    .form-item input:focus,
+    .form-item select:focus,
+    .form-item textarea:focus {
+      border-color: var(--crimson-800);
+    }
+
+    .tag-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag-picker label {
+      margin: 0;
+      padding: 4px 9px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xs);
+      background: var(--surface-1);
+      font-weight: 400;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tag-picker input {
+      accent-color: var(--crimson-800);
+    }
+
+    /* 队列状态条 */
+    .queue-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px;
+      background: var(--gold-50);
+      border: 1px solid var(--gold-200);
+      border-radius: var(--radius-xs);
+      margin-bottom: 18px;
+      font-size: 12.5px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1220px) {
+      .metrics-stage {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1120px) {
+      .admin-layout {
+        grid-template-columns: 1fr;
+      }
+      .admin-sidebar {
+        height: auto;
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .metrics-stage {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- 左侧管理导航 -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/heu-crest-white.png" alt="校徽" style="width:32px;height:32px;object-fit:contain;flex-shrink:0;" />
+        <div>
+          <div class="sidebar-brand__title">哈军工红色基因库</div>
+          <div class="sidebar-brand__sub">后台资源管理系统</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="后台导航">
+        <div class="nav-group-label">核心馆藏业务</div>
+        <button type="button" class="side-nav-btn is-active" data-view="resources">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          资源馆藏管理
+          <span class="side-nav-badge" id="navResCount">8</span>
+        </button>
+        <button type="button" class="side-nav-btn" data-view="tags">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          标签体系管理
+        </button>
+
+        <div class="nav-group-label" style="margin-top: 10px;">智能检索与引擎</div>
+        <button type="button" class="side-nav-btn" data-view="ai">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+          AI 模型与向量解析
+        </button>
+
+        <div class="nav-group-label" style="margin-top: 10px;">安全与溯源</div>
+        <button type="button" class="side-nav-btn" data-view="audit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          权限与水印审计
+        </button>
+      </nav>
+
+      <div class="sidebar-storage">
+        <div style="display:flex;justify-content:space-between;color:#cfc4b8;">
+          <span>MinIO 馆藏对象存储</span>
+          <span class="mono" style="color:#f0cf86;">38%</span>
+        </div>
+        <div class="storage-bar"><div class="storage-bar__fill"></div></div>
+        <div style="font-size:11px;color:#8f827a;">已用 1.52 TB / 配额 4.00 TB · 节点健康</div>
+      </div>
+    </aside>
+
+    <!-- 右侧工作区 -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="breadcrumb">
+          <span>管理系统</span>
+          <span>/</span>
+          <strong id="viewTitle">资源馆藏管理</strong>
+        </div>
+
+        <div class="topbar-right">
+          <a href="index.html" class="btn btn--outline btn--sm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            返回前台检索门户
+          </a>
+          <div class="admin-user-pill">
+            <span class="admin-avatar">林</span>
+            <span>林志华 · 党委宣传部管理员</span>
+          </div>
+          <a href="login.html" class="btn btn--ghost btn--sm">退出</a>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <!-- ================================================================
+             视图 1：资源馆藏管理（核心 CRUD + MinIO 上传 + 异步解析状态）
+             ================================================================ -->
+        <section class="admin-view is-active" id="view-resources">
+          <div class="metrics-stage" aria-label="核心馆藏运行指标">
+            <!-- 指标 1：朱红鎏金旗舰卡 · 基因库编目总量 -->
+            <article class="kpi-3d-card kpi-3d-card--crimson" data-tilt-card>
+              <div class="kpi-3d-bg kpi-3d-bg--arch" aria-hidden="true"></div>
+              <div class="kpi-3d-head">
+                <span class="kpi-3d-label"><i class="live-dot"></i>基因库编目总量</span>
+                <span class="kpi-3d-pill">10 类目录</span>
+              </div>
+              <div class="kpi-3d-body">
+                <div class="kpi-3d-metric">
+                  <div class="kpi-3d-val-row">
+                    <div class="kpi-3d-val" data-count-to="694">694</div>
+                    <span class="kpi-3d-unit">件</span>
+                  </div>
+                  <span style="font-size:11.5px;color:rgba(255,236,204,0.78);">全库数字馆藏编目</span>
+                </div>
+                <!-- 3D 立体鎏金典籍宝台雕塑 -->
+                <div class="kpi-3d-art" aria-hidden="true">
+                  <svg viewBox="0 0 130 120" fill="none">
+                    <defs>
+                      <radialGradient id="k1Aura" cx="50%" cy="55%" r="50%">
+                        <stop offset="0%" stop-color="#ffd98c" stop-opacity="0.45" />
+                        <stop offset="100%" stop-color="#ffd98c" stop-opacity="0" />
+                      </radialGradient>
+                      <linearGradient id="k1BaseTop" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#f8dc98" />
+                        <stop offset="100%" stop-color="#c68923" />
+                      </linearGradient>
+                      <linearGradient id="k1BaseL" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#b8781a" />
+                        <stop offset="100%" stop-color="#7c4b09" />
+                      </linearGradient>
+                      <linearGradient id="k1BaseR" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#8b550c" />
+                        <stop offset="100%" stop-color="#522d04" />
+                      </linearGradient>
+                      <linearGradient id="k1BookTop" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#e3494d" />
+                        <stop offset="55%" stop-color="#a81317" />
+                        <stop offset="100%" stop-color="#70090c" />
+                      </linearGradient>
+                      <linearGradient id="k1Book2Top" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffebb7" />
+                        <stop offset="100%" stop-color="#d2962c" />
+                      </linearGradient>
+                      <linearGradient id="k1Pages" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#fff8ea" />
+                        <stop offset="100%" stop-color="#e2cda6" />
+                      </linearGradient>
+                      <linearGradient id="k1Roof" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#fff0c4" />
+                        <stop offset="60%" stop-color="#e5a93c" />
+                        <stop offset="100%" stop-color="#a66812" />
+                      </linearGradient>
+                    </defs>
+                    <!-- 底座光晕 -->
+                    <ellipse cx="66" cy="96" rx="46" ry="18" fill="url(#k1Aura)" />
+                    <!-- 3D 鎏金底座 -->
+                    <polygon points="66,72 110,90 66,108 22,90" fill="url(#k1BaseTop)" stroke="#fff1cc" stroke-opacity="0.55" stroke-width="0.8" />
+                    <polygon points="22,90 66,108 66,115 22,97" fill="url(#k1BaseL)" />
+                    <polygon points="110,90 66,108 66,115 110,97" fill="url(#k1BaseR)" />
+                    <!-- 底层精装大典 -->
+                    <g class="kpi-float-slow">
+                      <!-- 下册红皮书 -->
+                      <polygon points="66,52 102,67 66,82 30,67" fill="url(#k1BookTop)" stroke="#f7cf86" stroke-width="0.9" />
+                      <polygon points="30,67 66,82 66,92 30,77" fill="#6b0a0d" />
+                      <polygon points="102,67 66,82 66,92 102,77" fill="url(#k1Pages)" />
+                      <line x1="70" y1="84" x2="99" y2="72" stroke="#c5ab82" stroke-width="0.8" />
+                      <line x1="70" y1="88" x2="99" y2="76" stroke="#c5ab82" stroke-width="0.8" />
+                      <!-- 书签红丝带 -->
+                      <polygon points="79,76 85,73.5 85,91 82,88.5 79,92" fill="#f2c464" />
+
+                      <!-- 中册鎏金典籍 -->
+                      <polygon points="65,37 97,50 65,63 33,50" fill="url(#k1Book2Top)" stroke="#fff7df" stroke-width="0.8" />
+                      <polygon points="33,50 65,63 65,71 33,58" fill="#a86d16" />
+                      <polygon points="97,50 65,63 65,71 97,58" fill="url(#k1Pages)" />
+                      <line x1="69" y1="65" x2="94" y2="55" stroke="#c9b086" stroke-width="0.7" />
+
+                      <!-- 顶部悬浮哈军工飞檐金徽 -->
+                      <g class="kpi-float-fast">
+                        <path d="M40 31 Q65 18 90 31 L84 35 Q65 26 46 35 Z" fill="url(#k1Roof)" stroke="#fff7df" stroke-width="0.7" />
+                        <path d="M46 24 Q65 13 84 24 L79 27 Q65 19 51 27 Z" fill="url(#k1Roof)" />
+                        <rect x="63" y="10" width="4" height="7" rx="2" fill="#fff2c9" />
+                        <!-- 飞檐下光柱 -->
+                        <polygon points="50,35 80,35 76,45 54,45" fill="#fff0c6" fill-opacity="0.22" />
+                      </g>
+                    </g>
+                    <!-- 悬浮金色菱晶与星光 -->
+                    <polygon class="kpi-float-fast" points="24,44 30,48 24,52 18,48" fill="#ffe6a8" fill-opacity="0.88" />
+                    <polygon class="kpi-float-slow" points="107,36 112,39 107,42 102,39" fill="#ffd98a" fill-opacity="0.85" />
+                    <path class="kpi-sparkle" d="M104 20 L105.6 24.4 L110 26 L105.6 27.6 L104 32 L102.4 27.6 L98 26 L102.4 24.4 Z" fill="#fff6d6" />
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-3d-foot">
+                <div class="seg-bar" title="报刊 39% · 论文 32% · 书籍 10% · 文物 7% · 影像与故事 12%">
+                  <span style="width:39%;background:linear-gradient(90deg,#ffd782,#e5a230);animation-delay:0.05s;"></span>
+                  <span style="width:32%;background:linear-gradient(90deg,#ff8c82,#e04848);animation-delay:0.12s;"></span>
+                  <span style="width:10%;background:linear-gradient(90deg,#fff2cc,#e5c273);animation-delay:0.19s;"></span>
+                  <span style="width:7%;background:linear-gradient(90deg,#88c9ff,#4e94d4);animation-delay:0.26s;"></span>
+                  <span style="width:12%;background:linear-gradient(90deg,#7ee6b2,#39a874);animation-delay:0.33s;"></span>
+                </div>
+                <div class="kpi-3d-sub">
+                  <span>论文、报刊、书籍、文物、影像等十类</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 指标 2：典籍琥珀金立体卡 · 本月新增编目 -->
+            <article class="kpi-3d-card kpi-3d-card--gold" data-tilt-card>
+              <div class="kpi-3d-bg kpi-3d-bg--doc" aria-hidden="true"></div>
+              <div class="kpi-3d-head">
+                <span class="kpi-3d-label"><i class="live-dot live-dot--gold"></i>本月新增编目</span>
+                <span class="kpi-3d-pill">↑ +18.4%</span>
+              </div>
+              <div class="kpi-3d-body">
+                <div class="kpi-3d-metric">
+                  <div class="kpi-3d-val-row">
+                    <div class="kpi-3d-val" data-count-to="46">46</div>
+                    <span class="kpi-3d-unit">项入库</span>
+                  </div>
+                  <div class="growth-strip">
+                    <span class="growth-mini-tag">较上月 +7 项</span>
+                  </div>
+                </div>
+                <!-- 3D 等距跃升阶梯金柱与流光箭头雕塑 -->
+                <div class="kpi-3d-art" aria-hidden="true">
+                  <svg viewBox="0 0 130 120" fill="none">
+                    <defs>
+                      <radialGradient id="k2Aura" cx="50%" cy="60%" r="50%">
+                        <stop offset="0%" stop-color="#fff0bc" stop-opacity="0.5" />
+                        <stop offset="100%" stop-color="#fff0bc" stop-opacity="0" />
+                      </radialGradient>
+                      <linearGradient id="k2BarL" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#fff2c7" />
+                        <stop offset="100%" stop-color="#d89d32" />
+                      </linearGradient>
+                      <linearGradient id="k2BarR" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#cf8f24" />
+                        <stop offset="100%" stop-color="#87510a" />
+                      </linearGradient>
+                      <linearGradient id="k2RedL" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#e84b4f" />
+                        <stop offset="100%" stop-color="#9e1115" />
+                      </linearGradient>
+                      <linearGradient id="k2RedR" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#a81418" />
+                        <stop offset="100%" stop-color="#5e0709" />
+                      </linearGradient>
+                      <linearGradient id="k2Arrow" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#ffe7a6" stop-opacity="0.35" />
+                        <stop offset="60%" stop-color="#fff5d4" />
+                        <stop offset="100%" stop-color="#ffffff" />
+                      </linearGradient>
+                    </defs>
+                    <!-- 底座圆台 -->
+                    <ellipse cx="66" cy="96" rx="46" ry="17" fill="url(#k2Aura)" />
+                    <ellipse cx="66" cy="96" rx="44" ry="14" fill="rgba(255,244,210,0.14)" stroke="rgba(255,240,196,0.45)" stroke-width="1" />
+                    <ellipse cx="66" cy="96" rx="32" ry="9.5" fill="none" stroke="rgba(255,240,196,0.28)" stroke-dasharray="3 3" />
+
+                    <g class="kpi-float-slow">
+                      <!-- 3D 阶梯柱 1 -->
+                      <polygon points="32,76 41,72 50,76 41,80" fill="#fff7dd" />
+                      <polygon points="32,76 41,80 41,96 32,92" fill="url(#k2BarL)" />
+                      <polygon points="50,76 41,80 41,96 50,92" fill="url(#k2BarR)" />
+
+                      <!-- 3D 阶梯柱 2 -->
+                      <polygon points="48,64 57,60 66,64 57,68" fill="#fff7dd" />
+                      <polygon points="48,64 57,68 57,96 48,92" fill="url(#k2BarL)" />
+                      <polygon points="66,64 57,68 57,96 66,92" fill="url(#k2BarR)" />
+
+                      <!-- 3D 阶梯柱 3 -->
+                      <polygon points="64,51 73,47 82,51 73,55" fill="#fff7dd" />
+                      <polygon points="64,51 73,55 73,96 64,92" fill="url(#k2BarL)" />
+                      <polygon points="82,51 73,55 73,96 82,92" fill="url(#k2BarR)" />
+
+                      <!-- 3D 最高主柱（朱红鎏金冠顶） -->
+                      <polygon points="80,31 91,26 102,31 91,36" fill="#ffdf91" stroke="#fff9e6" stroke-width="0.8" />
+                      <polygon points="80,31 91,36 91,96 80,91" fill="url(#k2RedL)" />
+                      <polygon points="102,31 91,36 91,96 102,91" fill="url(#k2RedR)" />
+                      <!-- 主柱金色腰线 -->
+                      <polyline points="80,36 91,41 102,36" stroke="#ffe194" stroke-width="1.2" fill="none" />
+
+                      <!-- 跃升流光弧线与箭头 -->
+                      <path d="M24 68 Q52 54 78 21" stroke="url(#k2Arrow)" stroke-width="2.6" stroke-linecap="round" fill="none" />
+                      <polygon points="82,16 71,20 79,27" fill="#ffffff" />
+                    </g>
+                    <!-- 星芒高光 -->
+                    <path class="kpi-sparkle" d="M95 10 L96.8 15.2 L102 17 L96.8 18.8 L95 24 L93.2 18.8 L88 17 L93.2 15.2 Z" fill="#ffffff" />
+                    <circle class="kpi-float-fast" cx="28" cy="46" r="2.8" fill="#fff2c4" fill-opacity="0.8" />
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-3d-foot">
+                <div class="week-meter" title="近 6 周入库增速节拍">
+                  <span style="animation-delay:0.05s;"></span>
+                  <span style="animation-delay:0.11s;opacity:0.6;"></span>
+                  <span style="animation-delay:0.17s;opacity:0.7;"></span>
+                  <span style="animation-delay:0.23s;opacity:0.82;"></span>
+                  <span style="animation-delay:0.29s;opacity:0.92;"></span>
+                  <span class="is-hot" style="animation-delay:0.35s;"></span>
+                </div>
+                <div class="kpi-3d-sub">
+                  <span>含前台「精选馆藏」重点推荐位 6 项</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 指标 3：海防深蓝立体卡 · pgvector 向量索引率 -->
+            <article class="kpi-3d-card kpi-3d-card--navy" data-tilt-card>
+              <div class="kpi-3d-bg kpi-3d-bg--crest" aria-hidden="true"></div>
+              <div class="kpi-3d-head">
+                <span class="kpi-3d-label"><i class="live-dot live-dot--navy"></i>pgvector 向量索引率</span>
+                <span class="kpi-3d-pill">MQ 同步</span>
+              </div>
+              <div class="kpi-3d-body">
+                <div class="kpi-3d-metric">
+                  <div class="kpi-3d-val-row">
+                    <div class="kpi-3d-val">94.2<span style="font-size:18px;font-weight:600;opacity:0.86;">%</span></div>
+                  </div>
+                  <span style="font-size:11.5px;color:rgba(216,236,255,0.78);">语义切片与向量就绪</span>
+                </div>
+                <!-- 3D 蓝宝石晶格向量魔方与鎏金星环 -->
+                <div class="kpi-3d-art" aria-hidden="true">
+                  <svg viewBox="0 0 130 120" fill="none">
+                    <defs>
+                      <radialGradient id="k3Aura" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#8cd6ff" stop-opacity="0.45" />
+                        <stop offset="100%" stop-color="#8cd6ff" stop-opacity="0" />
+                      </radialGradient>
+                      <linearGradient id="k3CubeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#d8f0ff" stop-opacity="0.92" />
+                        <stop offset="100%" stop-color="#69b5eb" stop-opacity="0.72" />
+                      </linearGradient>
+                      <linearGradient id="k3CubeL" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#6cb7eb" stop-opacity="0.78" />
+                        <stop offset="100%" stop-color="#255d8f" stop-opacity="0.88" />
+                      </linearGradient>
+                      <linearGradient id="k3CubeR" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#3c82bd" stop-opacity="0.78" />
+                        <stop offset="100%" stop-color="#143659" stop-opacity="0.92" />
+                      </linearGradient>
+                      <linearGradient id="k3Orbit" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#f7d58b" />
+                        <stop offset="50%" stop-color="#fff4cf" />
+                        <stop offset="100%" stop-color="#d29628" />
+                      </linearGradient>
+                    </defs>
+                    <!-- 投影底座与光晕 -->
+                    <ellipse cx="66" cy="98" rx="38" ry="12" fill="url(#k3Aura)" />
+                    <ellipse cx="66" cy="98" rx="32" ry="9" fill="none" stroke="rgba(165,218,255,0.4)" stroke-dasharray="4 3" />
+
+                    <g class="kpi-float-slow">
+                      <!-- 后半星轨 -->
+                      <path d="M22 65 A48 18 -18 0 1 110 47" stroke="url(#k3Orbit)" stroke-width="2.2" stroke-opacity="0.55" fill="none" />
+
+                      <!-- 3D 玻璃立方体底面与内部神经核 -->
+                      <polygon points="66,26 96,42 66,58 36,42" fill="url(#k3CubeTop)" stroke="#e8f7ff" stroke-width="0.9" />
+                      <polygon points="36,42 66,58 66,89 36,73" fill="url(#k3CubeL)" stroke="#bfe4ff" stroke-opacity="0.55" stroke-width="0.8" />
+                      <polygon points="96,42 66,58 66,89 96,73" fill="url(#k3CubeR)" stroke="#8ac5f2" stroke-opacity="0.45" stroke-width="0.8" />
+
+                      <!-- 内部发光向量网格节点 -->
+                      <line x1="66" y1="58" x2="52" y2="52" stroke="#ffe5a3" stroke-width="1.2" />
+                      <line x1="66" y1="58" x2="80" y2="52" stroke="#ffe5a3" stroke-width="1.2" />
+                      <line x1="66" y1="58" x2="66" y2="74" stroke="#ffe5a3" stroke-width="1.2" />
+                      <line x1="66" y1="58" x2="66" y2="43" stroke="#fff4d1" stroke-width="1.2" />
+                      <circle cx="66" cy="58" r="6" fill="#ffd87d" />
+                      <circle cx="66" cy="58" r="10.5" fill="#ffd87d" fill-opacity="0.25" />
+                      <circle cx="52" cy="52" r="2.5" fill="#fff5d6" />
+                      <circle cx="80" cy="52" r="2.5" fill="#fff5d6" />
+                      <circle cx="66" cy="74" r="2.5" fill="#a2e0ff" />
+                      <circle cx="66" cy="43" r="2.5" fill="#ffffff" />
+
+                      <!-- 前半鎏金星轨（形成真实立体穿插感） -->
+                      <path d="M110 47 A48 18 -18 0 1 22 65" stroke="url(#k3Orbit)" stroke-width="2.6" stroke-linecap="round" fill="none" />
+                      <!-- 轨道游动金光粒子 -->
+                      <circle class="kpi-sparkle" cx="98" cy="60" r="4.2" fill="#fff4cf" />
+                      <circle cx="32" cy="70" r="2.8" fill="#9edbff" />
+                    </g>
+                    <!-- 悬浮玻璃晶片 -->
+                    <polygon class="kpi-float-fast" points="103,24 111,28 103,32 95,28" fill="#d4efff" fill-opacity="0.82" />
+                    <polygon class="kpi-float-fast" points="23,34 29,37 23,40 17,37" fill="#ffe29c" fill-opacity="0.85" />
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-3d-foot">
+                <div class="glow-meter" title="pgvector 向量索引率 94.2%">
+                  <div class="glow-meter__fill"></div>
+                </div>
+                <div class="kpi-3d-sub">
+                  <span>解析中 1 项 · 失败待重试 1 项</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 指标 4：松翠玉青立体卡 · 累计带水印下载 -->
+            <article class="kpi-3d-card kpi-3d-card--jade" data-tilt-card>
+              <div class="kpi-3d-bg kpi-3d-bg--book" aria-hidden="true"></div>
+              <div class="kpi-3d-head">
+                <span class="kpi-3d-label"><i class="live-dot live-dot--green"></i>累计带水印下载</span>
+                <span class="kpi-3d-pill">今日 +89</span>
+              </div>
+              <div class="kpi-3d-body">
+                <div class="kpi-3d-metric">
+                  <div class="kpi-3d-val-row">
+                    <div class="kpi-3d-val" data-count-to="18492">18,492</div>
+                  </div>
+                  <svg class="spark-line" viewBox="0 0 116 22" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="dlAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#9bf5c6" stop-opacity="0.34" />
+                        <stop offset="100%" stop-color="#9bf5c6" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path class="area" d="M2 19 L20 14 L38 16 L58 9 L78 12 L96 5 L112 3 L112 22 L2 22 Z" />
+                    <path class="line" d="M2 19 L20 14 L38 16 L58 9 L78 12 L96 5 L112 3" />
+                    <circle cx="112" cy="3" r="3" fill="#fff2c2" />
+                  </svg>
+                </div>
+                <!-- 3D 翡翠琉璃防伪盾牌与档案卷轴雕塑 -->
+                <div class="kpi-3d-art" aria-hidden="true">
+                  <svg viewBox="0 0 130 120" fill="none">
+                    <defs>
+                      <radialGradient id="k4Aura" cx="50%" cy="55%" r="50%">
+                        <stop offset="0%" stop-color="#8ef2bf" stop-opacity="0.45" />
+                        <stop offset="100%" stop-color="#8ef2bf" stop-opacity="0" />
+                      </radialGradient>
+                      <linearGradient id="k4Scroll" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fffaf0" />
+                        <stop offset="100%" stop-color="#dfd2b8" />
+                      </linearGradient>
+                      <linearGradient id="k4ShieldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fff2c4" />
+                        <stop offset="55%" stop-color="#dfb04d" />
+                        <stop offset="100%" stop-color="#9c6c18" />
+                      </linearGradient>
+                      <linearGradient id="k4ShieldL" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#7be8b3" stop-opacity="0.92" />
+                        <stop offset="100%" stop-color="#1f7a53" stop-opacity="0.94" />
+                      </linearGradient>
+                      <linearGradient id="k4ShieldR" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#3da879" stop-opacity="0.9" />
+                        <stop offset="100%" stop-color="#104931" stop-opacity="0.96" />
+                      </linearGradient>
+                    </defs>
+                    <!-- 底座翠光涟漪 -->
+                    <ellipse cx="66" cy="99" rx="40" ry="12" fill="url(#k4Aura)" />
+                    <ellipse cx="66" cy="99" rx="34" ry="9" fill="none" stroke="rgba(165,245,205,0.45)" stroke-width="1" />
+                    <ellipse cx="66" cy="99" rx="22" ry="5.5" fill="none" stroke="rgba(255,235,180,0.4)" stroke-width="0.9" />
+
+                    <g class="kpi-float-slow">
+                      <!-- 后层斜置古籍卷轴 -->
+                      <g transform="rotate(10 82 54)">
+                        <rect x="64" y="24" width="38" height="52" rx="4" fill="url(#k4Scroll)" stroke="#f6dfa8" stroke-width="1" />
+                        <rect x="60" y="21" width="46" height="6" rx="3" fill="url(#k4ShieldRim)" />
+                        <rect x="60" y="73" width="46" height="6" rx="3" fill="url(#k4ShieldRim)" />
+                        <line x1="72" y1="38" x2="94" y2="38" stroke="#b9a88b" stroke-width="2" stroke-linecap="round" />
+                        <line x1="72" y1="47" x2="90" y2="47" stroke="#b9a88b" stroke-width="2" stroke-linecap="round" />
+                        <line x1="72" y1="56" x2="86" y2="56" stroke="#b9a88b" stroke-width="2" stroke-linecap="round" />
+                      </g>
+
+                      <!-- 前层 3D 厚壁翡翠金盾 -->
+                      <!-- 盾牌立体厚度侧边 -->
+                      <path d="M58 21 L88 32 V58 C88 76 74 88 58 95 C42 88 28 76 28 58 V32 Z" transform="translate(4, 3)" fill="#8d6216" />
+                      <!-- 盾牌金边主框 -->
+                      <path d="M58 21 L88 32 V58 C88 76 74 88 58 95 C42 88 28 76 28 58 V32 Z" fill="url(#k4ShieldRim)" />
+                      <!-- 盾牌左半高光翡翠面 -->
+                      <path d="M58 25.5 L32 35 V57.5 C32 73 44 83.5 58 90 Z" fill="url(#k4ShieldL)" />
+                      <!-- 盾牌右半深翠折射面 -->
+                      <path d="M58 25.5 L84 35 V57.5 C84 73 72 83.5 58 90 Z" fill="url(#k4ShieldR)" />
+                      <!-- 斜向玻璃高光带 -->
+                      <path d="M35 38 L58 29.5 L58 45 L35 58 Z" fill="#ffffff" fill-opacity="0.22" />
+
+                      <!-- 立体烫金下载信标 -->
+                      <path d="M58 43 V64 M50 56 L58 65 L66 56" stroke="#fff6d6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                      <line x1="48" y1="71" x2="68" y2="71" stroke="#ffe194" stroke-width="2.8" stroke-linecap="round" />
+                    </g>
+                    <!-- 星芒与印章微光 -->
+                    <path class="kpi-sparkle" d="M26 24 L27.6 28.4 L32 30 L27.6 31.6 L26 36 L24.4 31.6 L20 30 L24.4 28.4 Z" fill="#fff6d6" />
+                    <circle class="kpi-float-fast" cx="106" cy="68" r="3" fill="#9bf5c6" fill-opacity="0.82" />
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-3d-foot">
+                <div class="kpi-3d-divider"></div>
+                <div class="kpi-3d-sub">
+                  <span>今日师生检索 612 次 · 全程水印审计</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-card__head">
+              <h2 class="panel-card__title">
+                红色资源编目列表
+                <span class="badge badge--info">document 表</span>
+              </h2>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="btn btn--outline btn--sm" id="btnBatchParse">
+                  批量触发向量解析
+                </button>
+                <button type="button" class="btn btn--primary btn--sm" id="btnOpenUpload">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  新增 / 上传资源
+                </button>
+              </div>
+            </div>
+
+            <div class="filter-bar">
+              <div class="filter-bar__group">
+                <input type="text" class="ctrl-input" id="adminSearch" placeholder="按资源题名、档号或标签检索..." />
+                <select class="ctrl-select" id="adminCatFilter">
+                  <option value="all">全部十类资源</option>
+                  <option value="paper">论文</option>
+                  <option value="journal">报刊</option>
+                  <option value="book">书籍</option>
+                  <option value="video">视频</option>
+                  <option value="film">影视作品</option>
+                  <option value="relic">文物</option>
+                  <option value="story">红色故事</option>
+                  <option value="archive">档案史料</option>
+                  <option value="venue">文化场馆</option>
+                  <option value="media">媒体报道</option>
+                </select>
+                <select class="ctrl-select" id="adminStatusFilter">
+                  <option value="all">全部解析状态</option>
+                  <option value="已完成">向量已完成</option>
+                  <option value="解析中">队列解析中</option>
+                  <option value="解析失败">解析失败</option>
+                </select>
+              </div>
+              <span style="font-size:12px;color:var(--ink-500);" id="adminRowStat">共 8 条示范编目记录</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width:34px;"><input type="checkbox" aria-label="全选" /></th>
+                    <th>资源题名 / 档号与历史年代</th>
+                    <th>类型 / 格式</th>
+                    <th>专题标签</th>
+                    <th>体积 / 下载</th>
+                    <th>向量解析</th>
+                    <th>首页推荐</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="adminResourceTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             视图 2：标签体系管理（对应 tag 表）
+             ================================================================ -->
+        <section class="admin-view" id="view-tags">
+          <div class="panel-card">
+            <div class="panel-card__head">
+              <h2 class="panel-card__title">
+                红色资源标签体系
+                <span class="badge badge--info">tag 表</span>
+              </h2>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <input type="text" class="ctrl-input" id="newTagName" placeholder="输入新标签名称（如：两弹一星）" style="width:200px;height:30px;" />
+                <select class="ctrl-select" id="newTagCat" style="height:30px;">
+                  <option value="历史专题">历史专题</option>
+                  <option value="精神谱系">精神谱系</option>
+                  <option value="人物谱系">人物谱系</option>
+                  <option value="学科思政">学科思政</option>
+                  <option value="教学应用">教学应用</option>
+                </select>
+                <button type="button" class="btn btn--primary btn--sm" id="btnAddTag">新增标签</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>标签 ID</th>
+                    <th>标签名称</th>
+                    <th>所属分类 (category)</th>
+                    <th>语义说明 (description)</th>
+                    <th>关联馆藏数</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="tagTableTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             视图 3：AI 模型与异步向量解析配置（对应 api_key 表 & RabbitMQ）
+             ================================================================ -->
+        <section class="admin-view" id="view-ai">
+          <div class="queue-banner">
+            <div>
+              <strong>RabbitMQ 异步解析与 pgvector 向量化流水线：</strong>
+              文档入库后自动入队 → 文本切片（500字重叠）/ 音视频 ASR 转写与多模态摘要 → 调用当前激活 Embedding 模型写入 <code>document_content</code> 表。
+            </div>
+            <div style="display:flex;gap:8px;">
+              <span class="badge badge--ok">RabbitMQ 正常</span>
+              <span class="badge badge--ok">pgvector 索引就绪</span>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-card__head">
+              <h2 class="panel-card__title">
+                AI 模型与密钥配置
+                <span class="badge badge--info">api_key 表 · SpringAI 动态路由</span>
+              </h2>
+              <button type="button" class="btn btn--primary btn--sm" id="btnAddAiModel">新增模型配置</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>配置名称与服务商</th>
+                    <th>模型类型</th>
+                    <th>模型标识与接口地址</th>
+                    <th>密钥（AES脱敏）</th>
+                    <th>启用状态</th>
+                    <th>更新时间</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="aiTableTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             视图 4：管理员权限、学校 Token 适配与水印下载审计
+             ================================================================ -->
+        <section class="admin-view" id="view-audit">
+          <div class="queue-banner" style="background:var(--surface-0);border-color:var(--border-strong);">
+            <div>
+              <strong>校园统一身份认证（SchoolAuthAdapter + Sa-Token）：</strong>
+              已对接哈尔滨工程大学统一身份认证网关；师生访问前台自动校验校内 Token 并绑定学工号水印，后台管理仅限白名单管理员账号登录。
+            </div>
+            <span class="badge badge--ok">SSO 网关已连接</span>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-card__head">
+              <h2 class="panel-card__title">
+                资源阅览与带水印下载审计日志
+                <span class="badge badge--warn">版权溯源</span>
+              </h2>
+              <button type="button" class="btn btn--outline btn--sm" id="btnExportAudit">导出本月审计台账 (CSV)</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>操作时间</th>
+                    <th>操作人 / 院系部门</th>
+                    <th>行为</th>
+                    <th>目标红色资源</th>
+                    <th>溯源水印编号</th>
+                    <th>校内 IP</th>
+                  </tr>
+                </thead>
+                <tbody id="auditTableTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- 新增/上传资源右侧抽屉 -->
+  <div class="drawer-backdrop" id="uploadDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer">
+      <div class="drawer__head">
+        <h3 class="drawer__title" id="drawerTitle">新增红色资源入库（MinIO）</h3>
+        <button type="button" class="btn btn--ghost btn--sm" id="closeDrawerBtn">关闭</button>
+      </div>
+      <form class="drawer__body" id="uploadForm">
+        <div class="upload-dropzone" id="dropzone">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7f0100" stroke-width="1.8" style="margin:0 auto 8px;">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <div style="font-weight:600;font-size:13px;color:var(--ink-900);" id="dropzoneText">点击选择或拖拽红色资源源文件至此处</div>
+          <div style="font-size:11.5px;color:var(--ink-500);margin-top:4px;">支持 PDF、DOCX、EPUB、MP4、MP3 等多格式分片直传 MinIO（自动计算 MD5 防重）</div>
+          <input type="file" id="hiddenFileInput" style="display:none;" />
+        </div>
+
+        <div class="form-item">
+          <label for="fTitle">资源题名 *</label>
+          <input type="text" id="fTitle" required placeholder="例如：1956年哈军工首届毕业生授衔纪念图册" />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-item">
+            <label for="fCat">资源分类（十类） *</label>
+            <select id="fCat">
+              <option value="paper">论文</option>
+              <option value="journal">报刊</option>
+              <option value="book">书籍</option>
+              <option value="video">视频</option>
+              <option value="film">影视作品</option>
+              <option value="relic">文物</option>
+              <option value="story">红色故事</option>
+              <option value="archive">档案史料</option>
+              <option value="venue">文化场馆</option>
+              <option value="media">媒体报道</option>
+            </select>
+          </div>
+          <div class="form-item">
+            <label for="fCode">馆藏档号 *</label>
+            <input type="text" id="fCode" class="mono" value="HJG-DOC-2026-019" required />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-item">
+            <label for="fEra">所属历史时期 *</label>
+            <select id="fEra">
+              <option value="1953–1966 哈军工时期">1953–1966 哈军工时期</option>
+              <option value="1921–1949 革命岁月">1921–1949 革命岁月</option>
+              <option value="1970–1994 哈船院时期">1970–1994 哈船院时期</option>
+              <option value="1994–至今 新时代">1994–至今 新时代</option>
+            </select>
+          </div>
+          <div class="form-item">
+            <label for="fYear">归属年份</label>
+            <input type="number" id="fYear" value="1956" min="1900" max="2026" />
+          </div>
+        </div>
+
+        <div class="form-item">
+          <label for="fSummary">内容简介与史料背景</label>
+          <textarea id="fSummary" rows="3" placeholder="简述该红色资源的历史背景、馆藏来源及思政教学参考价值..."></textarea>
+        </div>
+
+        <div class="form-item">
+          <label>关联专题标签（多选）</label>
+          <div class="tag-picker" id="drawerTagPicker"></div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-item">
+            <label for="fWatermark">下载与预览水印策略</label>
+            <select id="fWatermark">
+              <option value="强制动态用户水印">强制动态用户水印（推荐）</option>
+              <option value="在线浮层水印 / 固定片头角标">在线浮层水印 / 固定片头角标</option>
+              <option value="仅校内在线播放">仅校内在线阅览（禁止下载）</option>
+            </select>
+          </div>
+          <div class="form-item" style="display:flex;flex-direction:column;justify-content:center;gap:8px;padding-top:16px;">
+            <label style="display:inline-flex;align-items:center;gap:6px;margin:0;font-weight:500;">
+              <input type="checkbox" id="fRec" style="accent-color:var(--crimson-800);" />
+              设为前台「精选馆藏推荐」
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:6px;margin:0;font-weight:500;">
+              <input type="checkbox" id="fAsyncParse" checked style="accent-color:var(--crimson-800);" />
+              入库后推送 RabbitMQ 异步向量解析
+            </label>
+          </div>
+        </div>
+      </form>
+      <div class="drawer__foot">
+        <button type="button" class="btn btn--outline" id="cancelDrawerBtn">取消</button>
+        <button type="submit" form="uploadForm" class="btn btn--primary">确认编目并入库</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts/common.js"></script>
+  <script>
+    const { RESOURCES, TAG_GROUPS, AI_MODELS, AUDIT_LOGS, showToast } = window.RedArchive;
+
+    // 拷贝一份页面可编辑列表
+    let adminResources = RESOURCES.map(r => ({ ...r }));
+    let adminTags = TAG_GROUPS.map(t => ({ ...t }));
+    let adminModels = AI_MODELS.map(m => ({ ...m }));
+
+    const viewTitles = {
+      resources: "资源馆藏管理",
+      tags: "标签体系管理",
+      ai: "AI 模型与向量解析",
+      audit: "权限与水印审计"
+    };
+
+    // 左侧导航切换
+    document.querySelectorAll(".side-nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.view;
+        document.querySelectorAll(".side-nav-btn").forEach(b => b.classList.toggle("is-active", b === btn));
+        document.querySelectorAll(".admin-view").forEach(v => v.classList.toggle("is-active", v.id === `view-${key}`));
+        document.getElementById("viewTitle").textContent = viewTitles[key] || "管理系统";
+      });
+    });
+
+    const catBadge = {
+      paper: "badge--doc", journal: "badge--doc", archive: "badge--doc", media: "badge--doc",
+      book: "badge--book", relic: "badge--book", venue: "badge--book",
+      video: "badge--video", film: "badge--video",
+      story: "badge--audio"
+    };
+    const statusBadge = { "已完成": "badge--ok", "解析中": "badge--warn", "解析失败": "badge--err" };
+
+    // 1. 渲染资源表格
+    function renderResourceTable() {
+      const kw = document.getElementById("adminSearch").value.trim().toLowerCase();
+      const cat = document.getElementById("adminCatFilter").value;
+      const st = document.getElementById("adminStatusFilter").value;
+
+      const filtered = adminResources.filter(r => {
+        if (cat !== "all" && r.typeKey !== cat) return false;
+        if (st !== "all" && r.parseStatus !== st) return false;
+        if (kw && !(r.title.toLowerCase().includes(kw) || r.code.toLowerCase().includes(kw) || r.tags.some(t => t.toLowerCase().includes(kw)))) return false;
+        return true;
+      });
+
+      document.getElementById("navResCount").textContent = adminResources.length;
+      document.getElementById("adminRowStat").textContent = `当前显示 ${filtered.length} / ${adminResources.length} 条馆藏示范编目`;
+
+      const tbody = document.getElementById("adminResourceTbody");
+      tbody.innerHTML = filtered.map(r => `
+        <tr>
+          <td><input type="checkbox" aria-label="选择 ${r.title}" /></td>
+          <td>
+            <div class="cell-resource">
+              <img class="cell-thumb" src="${r.cover}" alt="" />
+              <div style="min-width:0;">
+                <div class="cell-title" title="${r.title}">${r.title}</div>
+                <div class="cell-sub">${r.code} · ${r.dateText} · ${r.uploader}</div>
+              </div>
+            </div>
+          </td>
+          <td class="nowrap"><span class="badge ${catBadge[r.typeKey] || "badge--doc"}">${r.typeLabel} · ${r.ext}</span></td>
+          <td>
+            <div class="cell-tags">
+              ${r.tags.slice(0, 2).map(t => `<span class="badge" style="background:var(--surface-1);color:var(--ink-700);">${t}</span>`).join("")}
+            </div>
+          </td>
+          <td class="nowrap">
+            <div class="mono" style="font-size:12px;">${r.size}</div>
+            <div style="font-size:11px;color:var(--ink-500);">下载 ${r.downloads} 次</div>
+          </td>
+          <td class="nowrap">
+            <span class="badge ${statusBadge[r.parseStatus] || "badge--info"}">${r.parseStatus}</span>
+            ${r.parseStatus === "解析失败" ? `<button type="button" class="op-link" style="margin-left:6px;color:var(--crimson-800);" data-retry-id="${r.id}">重试</button>` : ""}
+          </td>
+          <td class="nowrap">
+            <label class="switch" title="切换首页推荐展示">
+              <input type="checkbox" ${r.recommended ? "checked" : ""} data-rec-id="${r.id}" />
+              <span class="switch__slider"></span>
+            </label>
+          </td>
+          <td class="nowrap">
+            <div class="op-links">
+              <a class="op-link" href="index.html" target="_blank">预览</a>
+              <button type="button" class="op-link" data-edit-id="${r.id}">编辑</button>
+              <button type="button" class="op-link op-link--danger" data-del-id="${r.id}">删除</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    // 2. 渲染标签表格
+    function renderTagTable() {
+      const tbody = document.getElementById("tagTableTbody");
+      tbody.innerHTML = adminTags.map(t => `
+        <tr>
+          <td class="mono">TAG-${String(t.id).padStart(3, "0")}</td>
+          <td><strong>${t.name}</strong></td>
+          <td><span class="badge badge--book">${t.category}</span></td>
+          <td style="color:var(--ink-500);">${t.desc}</td>
+          <td class="mono">${t.count} 件</td>
+          <td>
+            <div class="op-links">
+              <button type="button" class="op-link" onclick="window.RedArchive.showToast('标签编辑','标签「${t.name}」属性编辑窗口已就绪')">编辑</button>
+              <button type="button" class="op-link op-link--danger" data-del-tag="${t.id}">删除</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+
+      // 同步抽屉里的标签选择器
+      document.getElementById("drawerTagPicker").innerHTML = adminTags.slice(0, 10).map((t, i) => `
+        <label><input type="checkbox" value="${t.name}" ${i < 2 ? "checked" : ""} />${t.name}</label>
+      `).join("");
+    }
+
+    // 3. 渲染 AI 模型配置表
+    function renderAiTable() {
+      const tbody = document.getElementById("aiTableTbody");
+      tbody.innerHTML = adminModels.map(m => `
+        <tr>
+          <td class="nowrap">
+            <div style="font-weight:600;">${m.name}</div>
+            <div style="font-size:11px;color:var(--ink-500);margin-top:2px;">${m.provider}</div>
+          </td>
+          <td class="nowrap"><span class="badge badge--info mono">${m.modelType}</span></td>
+          <td>
+            <div class="mono" style="font-size:12px;font-weight:500;">${m.modelName}</div>
+            <div class="mono" style="font-size:11px;color:var(--ink-500);max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${m.baseUrl}">${m.baseUrl}</div>
+          </td>
+          <td class="mono nowrap" style="font-size:12px;">${m.apiKeyMasked}</td>
+          <td class="nowrap">
+            <label class="switch">
+              <input type="checkbox" ${m.isActive ? "checked" : ""} data-ai-toggle="${m.id}" />
+              <span class="switch__slider"></span>
+            </label>
+          </td>
+          <td class="mono nowrap" style="color:var(--ink-500);font-size:11.5px;">${m.updateTime}</td>
+          <td class="nowrap">
+            <div class="op-links">
+              <button type="button" class="op-link" onclick="window.RedArchive.showToast('连通性测试成功','模型 ${m.modelName} 延迟 218ms，鉴权正常')">测试连接</button>
+              <button type="button" class="op-link" onclick="window.RedArchive.showToast('密钥轮换','已打开「${m.name}」API Key 安全更新面板')">更新Key</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    // 4. 渲染审计日志表
+    function renderAuditTable() {
+      const tbody = document.getElementById("auditTableTbody");
+      tbody.innerHTML = AUDIT_LOGS.map(log => `
+        <tr>
+          <td class="mono nowrap" style="color:var(--ink-500);font-size:11.5px;">${log.time}</td>
+          <td class="nowrap">
+            <div style="font-weight:600;">${log.user}</div>
+            <div style="font-size:11px;color:var(--ink-500);">${log.dept}</div>
+          </td>
+          <td class="nowrap"><span class="badge ${log.action.includes("下载") ? "badge--doc" : log.action.includes("入库") ? "badge--ok" : "badge--info"}">${log.action}</span></td>
+          <td>${log.resource}</td>
+          <td class="mono nowrap" style="color:var(--crimson-800);">${log.wmCode}</td>
+          <td class="mono nowrap">${log.ip}</td>
+        </tr>
+      `).join("");
+    }
+
+    // 抽屉控制
+    const drawer = document.getElementById("uploadDrawer");
+    function openDrawer() { drawer.classList.add("is-open"); }
+    function closeDrawer() { drawer.classList.remove("is-open"); }
+
+    document.getElementById("btnOpenUpload").addEventListener("click", openDrawer);
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    document.getElementById("cancelDrawerBtn").addEventListener("click", closeDrawer);
+    drawer.addEventListener("click", (e) => { if (e.target === drawer) closeDrawer(); });
+
+    // 模拟文件选择
+    const fileInput = document.getElementById("hiddenFileInput");
+    document.getElementById("dropzone").addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files && fileInput.files[0]) {
+        const f = fileInput.files[0];
+        document.getElementById("dropzoneText").textContent = `已选择待传文件：${f.name} (${(f.size / 1024 / 1024).toFixed(2)} MB)`;
+      }
+    });
+
+    // 提交新增资源（真实写入列表）
+    document.getElementById("uploadForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const typeKey = document.getElementById("fCat").value;
+      const typeMap = {
+        paper:   { label: "论文",     ext: "PDF",  cover: "assets/cover-doc.jpg",   size: "3.4 MB" },
+        journal: { label: "报刊",     ext: "PDF",  cover: "assets/cover-doc.jpg",   size: "2.1 MB" },
+        book:    { label: "书籍",     ext: "PDF",  cover: "assets/cover-book.jpg",  size: "28.4 MB" },
+        video:   { label: "视频",     ext: "MP4",  cover: "assets/cover-video.svg", size: "412 MB" },
+        film:    { label: "影视作品", ext: "MP4",  cover: "assets/cover-video.svg", size: "860 MB" },
+        relic:   { label: "文物",     ext: "PDF",  cover: "assets/cover-doc.jpg",   size: "18.5 MB" },
+        story:   { label: "红色故事", ext: "MP3",  cover: "assets/cover-audio.svg", size: "16.2 MB" },
+        archive: { label: "档案史料", ext: "PDF",  cover: "assets/cover-doc.jpg",   size: "11.8 MB" },
+        venue:   { label: "文化场馆", ext: "PDF",  cover: "assets/hero-banner.jpg", size: "24.0 MB" },
+        media:   { label: "媒体报道", ext: "DOCX", cover: "assets/cover-doc.jpg",   size: "2.8 MB" }
+      }[typeKey] || { label: "论文", ext: "PDF", cover: "assets/cover-doc.jpg", size: "4.0 MB" };
+
+      const pickedTags = [...document.querySelectorAll("#drawerTagPicker input:checked")].map(i => i.value);
+      const yearVal = Number(document.getElementById("fYear").value) || 1956;
+      const asyncParse = document.getElementById("fAsyncParse").checked;
+
+      adminResources.unshift({
+        id: Date.now(),
+        code: document.getElementById("fCode").value.trim(),
+        title: document.getElementById("fTitle").value.trim(),
+        typeKey,
+        typeLabel: typeMap.label,
+        ext: typeMap.ext,
+        size: typeMap.size,
+        era: document.getElementById("fEra").value,
+        year: yearVal,
+        dateText: `${yearVal}年`,
+        createTime: "2026-12-09",
+        views: 1,
+        downloads: 0,
+        recommended: document.getElementById("fRec").checked,
+        parseStatus: asyncParse ? "解析中" : "已完成",
+        tags: pickedTags.length ? pickedTags : ["建院史料"],
+        cover: typeMap.cover,
+        uploader: "林志华"
+      });
+
+      renderResourceTable();
+      closeDrawer();
+      e.target.reset();
+      document.getElementById("dropzoneText").textContent = "点击选择或拖拽红色资源源文件至此处";
+      showToast("资源已成功上传至 MinIO 并编目入库", asyncParse ? "已向 RabbitMQ 投递异步切片与向量化任务。" : "已立即可通过基础关键词与标签检索。");
+    });
+
+    // 表格交互事件
+    document.getElementById("adminSearch").addEventListener("input", renderResourceTable);
+    document.getElementById("adminCatFilter").addEventListener("change", renderResourceTable);
+    document.getElementById("adminStatusFilter").addEventListener("change", renderResourceTable);
+
+    document.getElementById("adminResourceTbody").addEventListener("click", (e) => {
+      const retry = e.target.closest("[data-retry-id]");
+      if (retry) {
+        const item = adminResources.find(r => r.id === Number(retry.dataset.retryId));
+        if (item) {
+          item.parseStatus = "解析中";
+          renderResourceTable();
+          showToast("已重新入队解析", `资源「${item.code}」已重新投递至 RabbitMQ 向量化队列。`);
+        }
+        return;
+      }
+      const del = e.target.closest("[data-del-id]");
+      if (del) {
+        const id = Number(del.dataset.delId);
+        adminResources = adminResources.filter(r => r.id !== id);
+        renderResourceTable();
+        showToast("已移除示范编目记录", "正式环境将执行软删除并保留 MinIO 归档备份。");
+        return;
+      }
+      const edit = e.target.closest("[data-edit-id]");
+      if (edit) {
+        const item = adminResources.find(r => r.id === Number(edit.dataset.editId));
+        if (item) {
+          document.getElementById("fTitle").value = item.title;
+          document.getElementById("fCode").value = item.code;
+          document.getElementById("fCat").value = item.typeKey;
+          document.getElementById("fEra").value = item.era;
+          document.getElementById("fYear").value = item.year;
+          document.getElementById("fSummary").value = item.summary || "";
+          openDrawer();
+        }
+      }
+    });
+
+    document.getElementById("adminResourceTbody").addEventListener("change", (e) => {
+      const rec = e.target.closest("[data-rec-id]");
+      if (rec) {
+        const item = adminResources.find(r => r.id === Number(rec.dataset.recId));
+        if (item) {
+          item.recommended = rec.checked;
+          showToast("首页推荐位已更新", item.recommended ? `「${item.title.slice(0, 14)}…」已加入前台精选推荐` : "已取消该资源的首页推荐展示");
+        }
+      }
+    });
+
+    // 新增标签
+    document.getElementById("btnAddTag").addEventListener("click", () => {
+      const name = document.getElementById("newTagName").value.trim();
+      const category = document.getElementById("newTagCat").value;
+      if (!name) {
+        showToast("请输入标签名称", "标签名称不能为空");
+        return;
+      }
+      adminTags.unshift({
+        id: adminTags.length + 1,
+        name,
+        category,
+        count: 0,
+        desc: `由管理员新建的${category}检索标签`
+      });
+      document.getElementById("newTagName").value = "";
+      renderTagTable();
+      showToast("新标签创建成功", `已将「${name}」同步至前台筛选与编目选项。`);
+    });
+
+    document.getElementById("tagTableTbody").addEventListener("click", (e) => {
+      const del = e.target.closest("[data-del-tag]");
+      if (del) {
+        adminTags = adminTags.filter(t => t.id !== Number(del.dataset.delTag));
+        renderTagTable();
+        showToast("标签已删除", "关联资源的标签映射将同步解绑。");
+      }
+    });
+
+    document.getElementById("aiTableTbody").addEventListener("change", (e) => {
+      const t = e.target.closest("[data-ai-toggle]");
+      if (t) {
+        const m = adminModels.find(x => x.id === Number(t.dataset.aiToggle));
+        if (m) {
+          m.isActive = t.checked;
+          showToast("AI 路由配置已变更", `${m.name}（${m.modelName}）已${m.isActive ? "启用" : "停用"}`);
+        }
+      }
+    });
+
+    document.getElementById("btnBatchParse").addEventListener("click", () => {
+      showToast("已触发批量向量化巡检", "正在扫描尚未完成切片与嵌入计算的馆藏记录并推送至队列。");
+    });
+    document.getElementById("btnAddAiModel").addEventListener("click", () => {
+      showToast("新增 AI 模型配置", "支持接入 OpenAI 兼容协议、通义百炼及校内私有化部署模型（api_key 表）。");
+    });
+    document.getElementById("btnExportAudit").addEventListener("click", () => {
+      showToast("审计台账导出任务已创建", "正在生成《2026年12月红色资源水印下载审计表.csv》。");
+    });
+
+    // 数字平滑滚入动效
+    document.querySelectorAll("[data-count-to]").forEach(el => {
+      const target = Number(el.dataset.countTo);
+      const start = performance.now();
+      const duration = 760;
+      function tick(now) {
+        const p = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased).toLocaleString("en-US");
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+
+    // 3D 立体指标卡交互倾角与流光跟随
+    document.querySelectorAll("[data-tilt-card]").forEach(card => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        const rx = ((0.5 - y) * 8).toFixed(2);
+        const ry = ((x - 0.5) * 9).toFixed(2);
+        card.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+        card.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+        card.style.setProperty("--rx", `${rx}deg`);
+        card.style.setProperty("--ry", `${ry}deg`);
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+      });
+    });
+
+    // 初始渲染
+    renderResourceTable();
+    renderTagTable();
+    renderAiTable();
+    renderAuditTable();
+  </script>
+</body>
+</html>
